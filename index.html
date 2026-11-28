@@ -32,7 +32,8 @@
   <link rel="preload" href="assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css?v=202610301700">
   <link rel="stylesheet" href="assets/scenes/stage.css?v=202610301700">
-  <link rel="stylesheet" href="assets/css/style.css?v=202611180700">
+  <link rel="stylesheet" href="assets/css/style.css?v=202611281600">
+  <link rel="stylesheet" href="assets/css/sala.css?v=202611281600">
   <script>
     // Tema guardado antes de pintar, para que no parpadee
     (() => {
@@ -60,6 +61,7 @@
   <header class="top">
     <a class="top__mark" href="#inicio" aria-label="Inicio"><img src="assets/img/icono.svg" alt="MDA" width="40" height="40"></a>
     <nav class="top__nav" aria-label="Principal">
+      <a class="link top__opt" href="#servidor">Servidor</a>
       <a class="link top__opt2" href="#proyectos">Proyectos</a>
       <a class="link top__opt" href="#stack">Stack</a>
       <a class="link top__opt" href="#fotografia">Fotos</a>
@@ -170,6 +172,90 @@
       </div>
     </section>
 
+    <!-- Mi servidor de casa: el scroll abre la torre en 3D y de cada módulo sale un servicio propio (sala.js) -->
+    <section class="sala" id="servidor" data-tone="dark" data-sala aria-labelledby="sala-title">
+      <div class="sala__escena">
+        <canvas class="sala__3d" data-sala-3d role="img" aria-label="Maqueta 3D de un servidor que se abre en cinco módulos, uno por aplicación"></canvas>
+
+        <div class="sala__paso sala__intro is-on">
+          <h2 class="sala__titulo" id="sala-title"><span>Mi servidor</span> <span>de casa</span></h2>
+          <div class="sala__lema">
+            <p>Tengo un servidor en casa con varios servicios desplegados que he creado yo, de principio a fin. Los uso cada día.</p>
+            <p class="vivo" data-vivo role="status" hidden><span class="vivo__punto" aria-hidden="true"></span><b>servidor en línea</b></p>
+            <button class="button" type="button" data-sala-ir>Ver qué corre en él</button>
+          </div>
+        </div>
+
+        <article class="sala__paso sala__app" style="--app:#ff7a1f">
+          <div class="sala__texto">
+            <h3 class="sala__nombre">Zona privada</h3>
+            <p class="sala__frase">Mi dinero, mi agenda y mis cosas en un solo sitio</p>
+            <p class="sala__descripcion">La primera y la que lo empezó todo: gastos y huchas, agenda, notas, archivos y música, con un asistente que entiende frases en español y un bot de chat que hace lo mismo.</p>
+            <ul><li>Asistente escrito a mano, sin IA de terceros</li><li>Gastos con foto del ticket, huchas y presupuestos</li><li>Avisos antes de cada cita</li></ul>
+            <p class="sala__stack">Angular · ASP.NET Core · PostgreSQL · SignalR · PWA</p>
+          </div>
+          <div class="sala__ver sala__ver--mixta"><button type="button" aria-label="Ampliar: Cartera de la zona privada, con datos de ejemplo"><img src="assets/img/srv-zona.webp" width="1285" height="1000" alt="Cartera de la zona privada, con datos de ejemplo" loading="lazy"></button><button type="button" aria-label="Ampliar: La cartera en el móvil, con datos de ejemplo"><img src="assets/img/srv-zona-movil.webp" width="462" height="1000" alt="La cartera en el móvil, con datos de ejemplo" loading="lazy"></button></div>
+        </article>
+
+        <article class="sala__paso sala__app" style="--app:#2fd699">
+          <div class="sala__texto">
+            <h3 class="sala__nombre">Inversión</h3>
+            <p class="sala__frase">Cuánto vale todo, en directo</p>
+            <p class="sala__descripcion">Apunto lo que hago en mi bróker y la app me dice cómo va, con los mercados en directo. No compra ni vende nada.</p>
+            <ul><li>Gráficas de velas con indicadores</li><li>Alertas de precio en el móvil</li><li>Riesgo, comparación con índices y simuladores</li></ul>
+            <p class="sala__stack">Angular · ASP.NET Core · SignalR · SQLite · PWA</p>
+          </div>
+          <div class="sala__ver "><button type="button" aria-label="Ampliar: Inicio de Inversión, con una cartera de ejemplo"><img src="assets/img/srv-inversion.webp" width="1400" height="875" alt="Inicio de Inversión, con una cartera de ejemplo" loading="lazy"></button><button type="button" aria-label="Ampliar: Posiciones de la cartera de ejemplo"><img src="assets/img/srv-inversion-2.webp" width="1400" height="875" alt="Posiciones de la cartera de ejemplo" loading="lazy"></button></div>
+        </article>
+
+        <article class="sala__paso sala__app" style="--app:#c8f032">
+          <div class="sala__texto">
+            <h3 class="sala__nombre">Pulso</h3>
+            <p class="sala__frase">Salud y entreno, con mi reloj dentro</p>
+            <p class="sala__descripcion">Pasos, sueño, pulso, peso y entrenos. Funciona sin cobertura en el gimnasio y sincroniza al volver. Los datos se guardan cifrados.</p>
+            <ul><li>Figura 3D que cambia con las medidas</li><li>Corazón 3D que late al pulso</li><li>Miniapp propia para el reloj</li></ul>
+            <p class="sala__stack">JavaScript · three.js · ASP.NET Core · SQLite · PWA</p>
+          </div>
+          <div class="sala__ver sala__ver--trio"><button type="button" aria-label="Ampliar: Figura 3D de las medidas en Pulso, con datos de ejemplo"><img src="assets/img/srv-pulso-1.webp" width="600" height="1298" alt="Figura 3D de las medidas en Pulso, con datos de ejemplo" loading="lazy"></button><button type="button" aria-label="Ampliar: Corazón 3D de Pulso"><img src="assets/img/srv-pulso-2.webp" width="600" height="1298" alt="Corazón 3D de Pulso" loading="lazy"></button><button type="button" aria-label="Ampliar: Plan de entreno de la semana en Pulso"><img src="assets/img/srv-pulso-3.webp" width="600" height="1298" alt="Plan de entreno de la semana en Pulso" loading="lazy"></button></div>
+        </article>
+
+        <article class="sala__paso sala__app" style="--app:#46c7ee">
+          <div class="sala__texto">
+            <h3 class="sala__nombre">Núcleo</h3>
+            <p class="sala__frase">El centro de mando de todo lo demás</p>
+            <p class="sala__descripcion">Un vistazo para saber si todo va bien: el servidor, las aplicaciones y la domótica. Desde aquí salen los avisos del resto.</p>
+            <ul><li>Rendimiento en directo y con historia</li><li>Escenas y reglas para la domótica</li><li>Un solo sitio para todos los avisos</li></ul>
+            <p class="sala__stack">ASP.NET Core · JavaScript · SQLite · Web Push</p>
+          </div>
+          <div class="sala__ver "><button type="button" aria-label="Ampliar: Estado general en Núcleo"><img src="assets/img/srv-nucleo.webp" width="1400" height="875" alt="Estado general en Núcleo" loading="lazy"></button><button type="button" aria-label="Ampliar: Domótica en Núcleo, con aparatos de ejemplo"><img src="assets/img/srv-nucleo-2.webp" width="1312" height="925" alt="Domótica en Núcleo, con aparatos de ejemplo" loading="lazy"></button></div>
+        </article>
+
+        <article class="sala__paso sala__app" style="--app:#7aa8ff">
+          <div class="sala__texto">
+            <h3 class="sala__nombre">Gestor</h3>
+            <p class="sala__frase">Despliego mis apps desde el móvil</p>
+            <p class="sala__descripcion">Un panel aparte para parar, arrancar y publicar nuevas versiones de mis proyectos sin sentarme delante del servidor.</p>
+            <ul><li>Compilar y desplegar con un botón</li><li>Vuelve a la versión anterior si la nueva falla</li><li>Historial de cada acción</li></ul>
+            <p class="sala__stack">ASP.NET Core · JavaScript · PostgreSQL</p>
+          </div>
+          <div class="sala__ver sala__ver--mixta"><button type="button" aria-label="Ampliar: Panel del Gestor, con datos de ejemplo"><img src="assets/img/srv-gestor.webp" width="1400" height="875" alt="Panel del Gestor, con datos de ejemplo" loading="lazy"></button><button type="button" aria-label="Ampliar: El Gestor en el móvil, con datos de ejemplo"><img src="assets/img/srv-gestor-movil.webp" width="600" height="1298" alt="El Gestor en el móvil, con datos de ejemplo" loading="lazy"></button></div>
+        </article>
+
+        <div class="sala__paso sala__mando">
+          <h3>Toma el mando</h3>
+          <p>Apaga y enciende cada servicio y mira cómo responde la máquina. Es una simulación: mi servidor no se entera.</p>
+          <div class="sala__llaves" data-sala-llaves></div>
+          <div class="sala__pie">
+            <button class="button" type="button" data-sala-todo>Apagar todo</button>
+            <p class="sala__marcador" data-sala-marcador aria-live="polite"></p>
+          </div>
+        </div>
+
+        <p class="sala__nota">Capturas con datos de ejemplo. Modelos 3D que se ven en Pulso: «anatomical male muscle figure», de Syed Mohammad Hasan, y «Beating-heart», de jalmer (CC BY 4.0, modificados).</p>
+        <div class="sala__puntos" data-sala-puntos></div>
+      </div>
+    </section>
+
     <!-- Escena 2: los proyectos desfilan en horizontal -->
     <section class="scene work" id="proyectos" data-tone="dark" data-scene="track" data-options='{"hold":2}' aria-labelledby="work-title">
       <div class="scene-stage work__stage">
@@ -227,78 +313,6 @@
             <span class="panel__go">Ver repositorios <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
           </a>
         </div>
-      </div>
-    </section>
-
-    <!-- Proyecto en casa: la zona privada, contada con capturas de datos inventados -->
-    <section class="casa" id="area-privada" data-tone="dark" aria-labelledby="casa-title">
-      <div class="casa__head">
-        <p class="casa__kicker" data-reveal><span class="casa__punto" aria-hidden="true"></span><code>en producción · corre en mi PC de casa</code></p>
-        <h2 class="casa__title" id="casa-title" data-reveal style="--i:1">Área<br>privada</h2>
-        <p class="casa__lead" data-reveal style="--i:2">Mi propia app, hecha desde cero: dinero, agenda, notas, archivos y avisos en un solo sitio. La uso cada día desde el iPhone como app instalada, y le hablo como a una persona: <em>«ayer 12 € en el Mercadona»</em>, <em>«dentista el jueves de 10 a 11:30»</em>.</p>
-      </div>
-
-      <p class="vivo" data-vivo role="status" hidden>
-        <span class="vivo__punto" aria-hidden="true"></span>
-        <b data-vivo-estado>equipo de casa · en línea</b>
-        <span class="vivo__datos" data-vivo-datos hidden>
-          <svg class="vivo__spark" viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true"><polyline data-vivo-linea points=""/></svg>
-          <span>CPU <b data-vivo-cpu>–</b></span>
-          <span>RAM <b data-vivo-ram>–</b></span>
-          <span>encendido <b data-vivo-up>–</b></span>
-        </span>
-      </p>
-
-      <figure class="gemelo" data-gemelo hidden>
-        <canvas role="img" aria-label="Maqueta 3D de mi servidor: los ventiladores giran más rápido cuanto más trabaja el equipo real"></canvas>
-        <figcaption><code>gemelo en directo · gira con la CPU de mi PC de casa</code></figcaption>
-      </figure>
-
-      <div class="casa__escaparate">
-        <figure class="casa__portatil" data-reveal data-tilt="4">
-          <span class="casa__barra" aria-hidden="true"><i></i><i></i><i></i><b>equipo-de-casa · zona privada</b></span>
-          <img src="assets/img/zona-inicio.webp" width="1600" height="1000" alt="Panel de inicio de la zona privada: saludo, dinero del mes, el tiempo, la agenda y el estado del PC (datos de demostración)" loading="lazy">
-        </figure>
-        <figure class="casa__movil casa__movil--a" data-reveal style="--i:1">
-          <img src="assets/img/zona-movil-asistente.webp" width="520" height="1125" alt="El asistente en el móvil entendiendo «dentista el jueves de 10 a 11:30 en la clínica, avísame por WhatsApp»" loading="lazy">
-        </figure>
-        <figure class="casa__movil casa__movil--b" data-reveal style="--i:2">
-          <img src="assets/img/zona-movil-cartera.webp" width="520" height="1125" alt="La cartera en el móvil: dinero disponible, lo que se puede gastar al día y las huchas (datos de demostración)" loading="lazy">
-        </figure>
-        <div class="casa__chat" data-reveal style="--i:3" aria-label="Ejemplo de conversación con el bot de Telegram">
-          <p class="casa__chat-cab"><span aria-hidden="true">✈️</span> Bot de Telegram</p>
-          <p class="burbuja burbuja--yo">nuevo recordatorio por whatsapp mañana a las 10 llamar al banco</p>
-          <p class="burbuja">⏰ <b>Recordatorio: Llamar al banco</b><br>mañana a las 10:00 · 🔔 WhatsApp</p>
-          <p class="burbuja__botones" aria-hidden="true"><span>✅ Guardar</span><span>✖️ Cancelar</span></p>
-          <p class="burbuja burbuja--yo">¿cuánto llevo en restaurantes?</p>
-          <p class="burbuja">Este mes llevas 43,00 € en restaurantes (2 apuntes). Es el 36 % de tu presupuesto.</p>
-        </div>
-      </div>
-
-      <ul class="casa__cifras" aria-label="En cifras">
-        <li data-reveal><b>9</b><span>módulos</span></li>
-        <li data-reveal style="--i:1"><b>140+</b><span>tests automáticos</span></li>
-        <li data-reveal style="--i:2"><b>4</b><span>canales de aviso</span></li>
-        <li data-reveal style="--i:3"><b>0</b><span>puertos abiertos en el router</span></li>
-      </ul>
-
-      <div class="casa__modulos">
-        <article class="modulo" data-reveal><span class="modulo__ico" aria-hidden="true">💸</span><h3>Cartera</h3><p>Gastos con foto del ticket, fijos que se repiten, saldo real, huchas, presupuestos con avisos, gasolina y consumo, y el coche que voy pagando.</p></article>
-        <article class="modulo" data-reveal style="--i:1"><span class="modulo__ico" aria-hidden="true">🗓️</span><h3>Agenda</h3><p>El día por horas con mi horario de trabajo de fondo, repeticiones y avisos por la app, correo, WhatsApp o Telegram. Me avisa si una cita cae en horas de trabajo.</p></article>
-        <article class="modulo modulo--hot" data-reveal style="--i:2"><span class="modulo__ico" aria-hidden="true">✨</span><h3>Asistente</h3><p>Un intérprete de español escrito a mano (sin IA de terceros): entiende importes, fechas, horas, lugares y por dónde avisar, y aprende qué categoría pongo a cada cosa.</p></article>
-        <article class="modulo" data-reveal style="--i:3"><span class="modulo__ico" aria-hidden="true">📈</span><h3>El PC en directo</h3><p>CPU, memoria, discos y red del ordenador de casa por SignalR, cada dos segundos, con un agente en Windows.</p></article>
-        <article class="modulo" data-reveal><span class="modulo__ico" aria-hidden="true">📁</span><h3>Documentos</h3><p>Las carpetas del PC desde el móvil: subir, descargar, ver vídeos y una papelera para recuperar lo borrado.</p></article>
-        <article class="modulo" data-reveal style="--i:1"><span class="modulo__ico" aria-hidden="true">🛡️</span><h3>Seguridad</h3><p>Verificación en dos pasos, sesiones que se cierran desde otro equipo, registro de accesos y avisos de cada inicio de sesión.</p></article>
-        <article class="modulo" data-reveal style="--i:2"><span class="modulo__ico" aria-hidden="true">📝</span><h3>Notas</h3><p>Markdown con tareas que se marcan desde la tarjeta, colores y etiquetas.</p></article>
-        <article class="modulo" data-reveal style="--i:3"><span class="modulo__ico" aria-hidden="true">🎧</span><h3>Música y tiempo</h3><p>Lo que suena en Spotify con controles, y la previsión con aviso la víspera si va a llover o helar.</p></article>
-      </div>
-
-      <div class="casa__conectado">
-        <h3 class="h-small" data-reveal>Servicios conectados</h3>
-        <ul class="conectados" data-reveal style="--i:1">
-          <li>Telegram</li><li>WhatsApp</li><li>Google Calendar</li><li>Spotify</li><li>Correo SMTP</li><li>Web Push</li><li>Open-Meteo</li><li>Tailscale</li>
-        </ul>
-        <p class="casa__stack" data-reveal style="--i:2"><code>angular 22 · signals · asp.net core 10 · minimal apis · postgresql · ef core · signalr · identity + 2fa · docker · serilog + seq · pwa</code></p>
       </div>
     </section>
 
@@ -500,6 +514,7 @@ git commit -m "feat: más café, menos bugs"</pre>
         <h2 class="footer__head"><code>secciones</code></h2>
         <ul>
           <li><a class="link" href="#sobre-mi">Sobre mí</a></li>
+          <li><a class="link" href="#servidor">Mi servidor</a></li>
           <li><a class="link" href="#proyectos">Proyectos</a></li>
           <li><a class="link" href="#stack">Stack</a></li>
           <li><a class="link" href="#fotografia">Fotografía</a></li>
@@ -537,10 +552,10 @@ git commit -m "feat: más café, menos bugs"</pre>
   <script src="assets/scenes/stage.js?v=202610301700"></script>
   <script src="assets/scenes/scenes.js?v=202610301700"></script>
   <script src="assets/js/privada.js?v=202611131530"></script>
+  <script src="assets/js/sala.js?v=202611281600"></script>
   <script src="assets/js/main.js?v=202611180700"></script>
-  <script src="assets/js/vivo.js?v=202610311800"></script>
+  <script src="assets/js/vivo.js?v=202611281600"></script>
   <script src="assets/vendor/three.min.js"></script>
-  <script src="assets/js/gemelo.js?v=202610311900"></script>
   <script src="assets/js/globo.js?v=202610311900"></script>
   <script src="assets/js/hero3d.js?v=202611121820"></script>
   <script src="assets/js/photo3d.js?v=202610301700"></script>
