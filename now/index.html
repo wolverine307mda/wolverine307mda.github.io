@@ -202,6 +202,13 @@ footer span{display:inline-flex;min-height:44px;align-items:center}
 .s-raya{animation:raya .5s linear infinite}
 .s-coche{animation:bache .6s infinite}
 .s-coche .s-rueda{transform-box:view-box;animation:gira .7s linear infinite}
+.s-sello{animation:sella 3.2s infinite}
+.s-tij,.s-cola,.s-hojas,.s-etiqueta{transform-box:view-box!important}
+.s-tij{animation:corta 1.5s ease-in-out infinite}.s-tij2{animation-name:corta2}
+.s-cola{animation:menea .5s ease-in-out infinite alternate}
+.s-lengua{transform-origin:top;animation:jadea .5s ease-in-out infinite alternate}
+.s-hojas{animation:menea 2.4s ease-in-out infinite alternate}.s-etiqueta{animation:menea 1.4s ease-in-out infinite alternate}
+.s-peque{animation:bota 1.4s var(--sale) infinite}
 .s-luz{animation:luz 5s infinite}
 .s-luz2{animation:luz 7s -3s infinite}
 
@@ -257,7 +264,7 @@ footer span{display:inline-flex;min-height:44px;align-items:center}
   <div class="paneles">
     <article class="panel a7" style="--a:#25c8ff;--t:#00222f"><div class="e"><h3>El mes es una baraja</h3><p>Cada día es una carta. Coges un plan, lo llevas a otro día y se cambia.</p></div><img class="ancha e" style="--n:1" src="img/1280-mes.webp" alt="El calendario de diciembre en el ordenador, con los días de color según su plan" width="2560" height="1600" loading="lazy"></article>
     <article class="panel a5" style="--a:#ff6bb3;--t:#2c0016"><div class="e"><h3>Una tarea cada vez</h3><p>A la derecha, hecha. A la izquierda, para mañana.</p></div><img class="movil e" style="--n:1" src="img/390-tareas.webp" alt="Las tareas en un mazo; la de arriba es pedir cita para la ITV" width="780" height="1688" loading="lazy"></article>
-    <article class="panel a5" style="--a:#325ff0;--t:#fff"><div class="e"><h3>El horario, puesto una vez</h3><p>Trabajo, clases y gimnasio se repiten solos. En vacaciones, desaparecen.</p></div><img class="movil e" style="--n:1" src="img/390-horario.webp" alt="El horario fijo: trabajo, gimnasio e inglés, y unas vacaciones en enero" width="780" height="1688" loading="lazy"></article>
+    <article class="panel a5" style="--a:#325ff0;--t:#fff"><div class="e"><h3>El horario, puesto una vez</h3><p>Trabajo, clases y gimnasio se repiten solos. En vacaciones, desaparecen.</p></div><img class="movil e" style="--n:1" src="img/390-horario.webp" alt="El horario fijo: trabajo, gimnasio e inglés, y los turnos de cada semana" width="780" height="1688" loading="lazy"></article>
     <article class="panel a7" style="--a:#1fd39a;--t:#00261b"><div class="e"><h3>Los cumpleaños, con su edad</h3><p>Cumpleaños, aniversarios y recuerdos por grupos, con aviso el día antes.</p></div><img class="ancha e" style="--n:1" src="img/1280-fechas.webp" alt="Las fechas: hoy Irene cumple 28 y en tres días Marcos cumple 24" width="2560" height="1600" loading="lazy"></article>
   </div>
 </section>
@@ -293,7 +300,7 @@ footer span{display:inline-flex;min-height:44px;align-items:center}
   <div>
     <div class="preg"><h3 class="e">¿Sirve en iPhone y en Android?</h3><p class="e" style="--n:1">Sí, y en el ordenador. Se abre en el navegador y, si quieres, se queda en la pantalla de inicio como una app más, sin pasar por la tienda.</p></div>
     <div class="preg"><h3 class="e">¿Quién ve mis planes?</h3><p class="e" style="--n:1">Solo tú. Si quedas con un grupo, le llega libre u ocupado. Los planes que propones al grupo sí los ve el grupo.</p></div>
-    <div class="preg"><h3 class="e">¿Me sirve si voy por libre?</h3><p class="e" style="--n:1">Sí. La agenda, las tareas y el horario son solo tuyos. Lo de quedar con amigos está aparte, para cuando te haga falta.</p></div>
+    <div class="preg"><h3 class="e">¿Me sirve si voy por libre?</h3><p class="e" style="--n:1">Sí. La agenda, las tareas y el horario son solo tuyos. Cuadrar con tus amigos va aparte, para cuando te haga falta.</p></div>
   </div>
 </section>
 
@@ -318,11 +325,18 @@ const TIPOS = {
   cine: { n: 'Cine y ocio', c: ['#dd1f38', '#ffffff', '#ffcb2e'], k: /\b(cine|pelicula|peli|concierto|teatro|serie|museo|exposicion|juego)\b/ },
   estudio: { n: 'Estudio', c: ['#b5f02c', '#162000', '#ff5fae'], k: /\b(estudiar|examen|clase|curso|ingles|repasar|leer|deberes|academia)\b/ },
   coche: { n: 'Coche', c: ['#eceef2', '#14161a', '#ff5b2e'], k: /\b(coche|itv|taller|gasolina|ruedas|aceite|seguro del coche|lavado)\b/ },
-  casa: { n: 'Casa', c: ['#b79bff', '#170735', '#ffc93c'], k: /\b(casa|limpiar|limpieza|compra|lavadora|paquete|mudanza|plantas|fontanero|luz|basura)\b/ },
+  casa: { n: 'Casa', c: ['#b79bff', '#170735', '#ffc93c'], k: /\b(casa|limpiar|limpieza|lavadora|paquete|mudanza|plantas|fontanero|luz|basura)\b/ },
+  papeleo: { n: 'Papeleo', c: ['#a8683a', '#ffffff', '#ffd84a'], k: /\b(papeleo|papeles|dni|pasaporte|carnet|padron|hacienda|renta|notario|notaria|gestoria|gestor|gestion|gestiones|ayuntamiento|tramite|tramites|seguridad social|certificado|banco|firmar|firma|impuestos|multa|cita previa)\b/ },
+  cuidado: { n: 'Cuidarme', c: ['#e07bf2', '#2b0033', '#fff04a'], k: /\b(peluqueria|peluquero|peluquera|barberia|barbero|barba|corte de pelo|cortarme el pelo|pelo|(?:las|mis) unas|unas de gel|manicura|pedicura|depilacion|depilarme|estetica|masaje|spa|limpieza facial|cejas|tinte)\b/ },
+  mascota: { n: 'Mascotas', c: ['#0b7f7b', '#ffffff', '#ffc21a'], k: /\b(veterinario|veterinaria|perro|perra|gato|gata|mascota|pienso|vacuna del perro)\b/ },
+  compras: { n: 'Compras', c: ['#6f2fdb', '#ffffff', '#ffcb2e'], k: /\b(compra|compras|comprar|supermercado|super|mercado|tienda|tiendas|zapatos|zapatillas|ropa|rebajas|devolver|devolucion|centro comercial)\b/ },
+  familia: { n: 'Familia', c: ['#ffb394', '#3b1204', '#e0304f'], k: /\b(familia|familiar|madre|padre|padres|mama|papa|abuelo|abuela|abuelos|hermano|hermana|hermanos|hijo|hija|hijos|ninos|cole|colegio|guarderia|sobrino|sobrina|sobrinos|tios|primos|suegros)\b/ },
   // no se elige: la llevan las fechas de recuerdo (un fallecimiento), que no pueden ir con tarta y globos
   recuerdo: { n: 'Recuerdos', c: ['#5a5f94', '#ffffff', '#ffd98a'], k: /(?!)/, aparte: true },
 };
 const LISTA = Object.keys(TIPOS).filter(t => !TIPOS[t].aparte);
+// En qué orden se miran las palabras: primero lo concreto y al final lo que dice menos («cita», «mamá», «casa»). Igual en Avisos/Agenda.cs
+const MIRA = ['papeleo', 'cuidado', 'mascota', 'trabajo', 'deporte', 'quedada', 'cumple', 'viaje', 'cine', 'estudio', 'coche', 'salud', 'compras', 'familia', 'casa'];
 const REP = { '': 'No se repite', dia: 'Cada día', lab: 'De lunes a viernes', semana: 'Cada semana', dos: 'Cada dos semanas', mes: 'Cada mes', anio: 'Cada año' };
 const TODO = 1440; // minutos de «todo el día»
 
@@ -452,6 +466,32 @@ function queDias(l) {
 }
 const horasSemana = horario => LISTA.map(t => ({ t, h: horario.flat().filter(x => x === t).length / 2 })).filter(x => x.h).sort((a, b) => b.h - a.h);
 
+
+// ── Turnos que cambian cada semana: `{ '2027-01-11': [[600, 300]] }`, de cada día sus ratos (hora y minutos; pueden pasar de medianoche). En la semana en
+// que hay alguno, el trabajo fijo no sale. Un festivo no los quita (a turnos se trabaja en festivo); unas vacaciones, sí.
+// LAS MISMAS reglas que en el servidor (Avisos/Horario.cs, «De»), con los mismos casos: tests/turnos.json
+const TURNO = 'trabajo', MAX_TURNOS = 3;
+const ratos = l => (Array.isArray(l) ? l : []).filter(r => Array.isArray(r) && Number.isInteger(r[0]) && Number.isInteger(r[1]) && r[0] >= 0 && r[0] < TODO && r[1] > 0 && r[1] < TODO).map(r => [r[0], r[1]]).sort((a, b) => a[0] - b[0]).slice(0, MAX_TURNOS);
+/** Lo guardado, comprobado: fuera los días que no existen y los que no llevan nada. */
+const turnosDe = v => Object.fromEntries(Object.entries(v && typeof v === 'object' && !Array.isArray(v) ? v : {}).filter(([d]) => esFecha(d)).map(([d, l]) => [d, ratos(l)]).filter(x => x[1].length).sort((a, b) => (a[0] < b[0] ? -1 : 1)));
+const conTurnos = (turnos, s) => semana(s).some(d => turnos[d]);
+/** Lo fijo de un día: el horario de siempre y los turnos de ese día. */
+function fijoDe({ horario, nombres = {}, libres = [], pausas = [], turnos = {} }, s) {
+  const manda = conTurnos(turnos, s), fijo = tramos(horario, dow(s), nombres).filter(t => !(manda && t.tipo === TURNO) && !libres.includes(`${s}|${t.tipo}`) && !paraEse(pausas, s, t.tipo));
+  const suyos = paraEse(pausas.filter(p => p.clase === 'vacaciones'), s, TURNO) ? [] : (turnos[s] ?? []).map(([h, dur], i) => ({ id: `t${s}-${i}`, fijo: true, turno: s, tipo: TURNO, t: nombres[TURNO] || TIPOS[TURNO].n, h, dur, lugar: '', con: '', nota: '' }));
+  return [...fijo, ...suyos].sort((a, b) => a.h - b.h);
+}
+const minutosDe = l => (l ?? []).reduce((n, r) => n + r[1], 0);
+/** 1500 → «25», 450 → «7,5». */
+const enHoras = m => String(Math.round(m / 6) / 10).replace('.', ',');
+/** [[600, 240], [1020, 180]] → «10:00 – 14:00 y 17:00 – 20:00». */
+const dichoTurno = l => (l ?? []).map(([h, dur]) => `${hora(h)} – ${hora(h + dur)}`).join(' y ');
+/** Los turnos que más se han puesto últimamente, sin repetir: con ellos se rellena una semana a toques. */
+function habituales(turnos, cuantos = 5) {
+  const m = new Map(); for (const [, l] of Object.entries(turnos).slice(-60)) { const k = JSON.stringify(l); m.set(k, (m.get(k) ?? 0) + 1); }
+  return [...m].sort((a, b) => b[1] - a[1]).slice(0, cuantos).map(x => JSON.parse(x[0])).sort((a, b) => a[0][0] - b[0][0]);
+}
+
 // ── «Cine con Laura el viernes a las 21:30, 2 horas» → título, temática, día, hora y duración
 const LLANO = { á: 'a', é: 'e', í: 'i', ó: 'o', ú: 'u', ü: 'u', ñ: 'n' };
 const llano = s => s.toLowerCase().replace(/[áéíóúüñ]/g, c => LLANO[c]); // misma longitud, para poder cortar el original
@@ -460,7 +500,7 @@ function entiende(texto, base = hoy()) {
   let s = llano(texto), o = texto; const r = {};
   if (s.length !== o.length) s = o.toLowerCase().length === o.length ? o.toLowerCase() : o; // una letra rara que cambia de largo: sin quitar acentos
   const quita = re => { const m = re.exec(s); if (!m) return null; const hueco = ' '.repeat(m[0].length); s = s.slice(0, m.index) + hueco + s.slice(m.index + m[0].length); o = o.slice(0, m.index) + hueco + o.slice(m.index + m[0].length); return m; };
-  r.tipo = LISTA.find(t => t !== 'casa' && TIPOS[t].k.test(s)) || (TIPOS.casa.k.test(s) ? 'casa' : null);
+  r.tipo = MIRA.find(t => TIPOS[t].k.test(s)) ?? null;
   let m, parte = null;
   const diaDe = (d, mm) => { const b = fecha(base), x = new Date(b.getFullYear(), mm, +d); if (x.getMonth() !== mm) return null; if (iso(x) < base) x.setFullYear(x.getFullYear() + 1); return iso(x); };
   // cada cuánto
@@ -508,8 +548,13 @@ const I = {
   trabajo: 'M3 8h18v11H3zM8 8V5h8v3M3 13h18M12 12v2', deporte: 'M7 12h10M4 9v6M7 7v10M17 7v10M20 9v6', quedada: 'M5 4h6l-1 7a2 2 0 0 1-4 0zM8 13v6M5.500 19h5M13.500 6h6l-1 7a2 2 0 0 1-4 0zM16.500 15v4M14 19h5',
   cumple: 'M4 20h16v-7H4zM4 16c2 2 3-1 5.300 0s3 1 5.300 0 3.400 1 5.400 0M12 13V9M12 6.500c1.500-1.500 0-3 0-3s-1.500 1.500 0 3', viaje: 'M3 13l18-8-5 15-4-6zM12 14l9-9', salud: 'M12 20S4 15 4 9.500A4 4 0 0 1 12 8a4 4 0 0 1 8 1.500C20 15 12 20 12 20zM8 12h2l1.500-2.500L13 14l1-2h2',
   cine: 'M4 10h16v9H4zM4 10l1-4 15-2 .500 3L4 10M9 5.300l2 3M14 4.700l2 3', estudio: 'M12 6c-2-1.500-5-2-9-2v14c4 0 7 .500 9 2 2-1.500 5-2 9-2V4c-4 0-7 .500-9 2zM12 6v14', coche: 'M4 16v-4l2-5h12l2 5v4zM4 12h16M7 16v2M17 16v2M7.500 14h.01M16.500 14h.01', casa: 'M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6',
+  papeleo: 'M9.500 3h5c1 3-1 4-.500 8H18a2 2 0 0 1 2 2v3H4v-3a2 2 0 0 1 2-2h4c.500-4-1.500-5-.500-8zM5 20h14', cuidado: 'M6.500 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM17.500 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM8.200 15.500L16 3M15.800 15.500L8 3',
+  mascota: 'M12 11.500c-3 0-5.500 3-5.500 5.700a2.500 2.500 0 0 0 3.600 2.200 4.500 4.500 0 0 1 3.800 0 2.500 2.500 0 0 0 3.600-2.200c0-2.700-2.500-5.700-5.500-5.700zM4.500 10v1.500M9 5v2M15 5v2M19.500 10v1.500', compras: 'M5 8h14l1 12H4zM8.500 11.500V7a3.500 3.500 0 0 1 7 0v4.500',
+  familia: 'M7 4a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM17 4a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM12 11.500a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM2.500 18.500c0-4 2-6.500 4.500-6.500M21.500 18.500c0-4-2-6.500-4.500-6.500M8.500 21c0-2 1.500-3 3.500-3s3.500 1 3.500 3',
   recuerdo: 'M9 10h6v10H9zM7 20h10M12 10V8M12 2.500c2 2 2 5.500 0 5.500s-2-3.500 0-5.500', hoy: 'M12 3v3M12 18v3M3 12h3M18 12h3M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', calendario: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', tareas: 'M4 7l2 2 3-4M4 16l2 2 3-4M13 7h7M13 16h7', horario: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',
   sol: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400', luna: 'M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z',
+  compartir: 'M12 15V4M8 8l4-4 4 4M7.500 11H5.500v9h13v-9h-2', puntos: 'M4.500 12a1 1 0 1 0 2 0 1 1 0 0 0-2 0M11 12a1 1 0 1 0 2 0 1 1 0 0 0-2 0M17.500 12a1 1 0 1 0 2 0 1 1 0 0 0-2 0', anade: 'M7 4h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM12 8.500v7M8.500 12h7',
+  escudo: 'M12 3l8 3v5.500c0 5-3.500 8.200-8 9.500-4.500-1.300-8-4.500-8-9.500V6zM8.500 12l2.500 2.500 4.500-5',
   mas: 'M12 5v14M5 12h14', camara: 'M4 8h4l1.500-3h5L16 8h4v11H4zM12 10a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z', papel: 'M4 6h16v4H4zM5.500 10v9h13v-9M10 13.500h4', izq: 'M15 5l-7 7 7 7', der: 'M9 5l7 7-7 7', ok: 'M5 12l5 5L19 7', x: 'M6 6l12 12M18 6L6 18', lapiz: 'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3', papelera: 'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13', sitio: 'M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4', gente: 'M9 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM3 20c0-4 2-6 6-6s6 2 6 6M16 5.500a3 3 0 0 1 0 5M18 14.500c2 .800 3 2.500 3 5.500', campana: 'M6 17V10a6 6 0 0 1 12 0v7l1 1H5zM10 21h4', nota: 'M5 4h14v12l-4 4H5zM15 20v-4h4M8 9h8M8 13h4', repite: 'M5 11a7 7 0 0 1 12-4l2 2M19 5v4h-4M19 13a7 7 0 0 1-12 4l-2-2M5 19v-4h4', ajustes: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM9 14.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z', movil: 'M7 3h10v18H7zM11 18h2', lupa: 'M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500L20 20',
 };
 const trazo = n => I[n];
@@ -538,6 +583,15 @@ const E = {
     <path class="s-hoja" d="M100 66c14-12 34-16 56-16v94c-22 0-42 6-56 18z" ${D}/><g class="s-lapiz"><path d="M136 54l22-38 12 7-22 38-14 7z" ${T}/><path d="M136 54l-2 14 14-7z" ${C}/></g>`,
   coche: `<path d="M0 150h200v50H0z" ${O}/><path class="s-raya" d="M-60 176H260" stroke="var(--c)" stroke-width="6" stroke-dasharray="28 22"/><path d="M150 40a20 20 0 1 1 .1 0" ${D}/><g class="s-coche"><path d="M20 140v-26q0-10 12-12l22-4 20-26q4-6 14-6h40q10 0 16 7l20 25 14 5q8 3 8 12v25z" ${T}/><path d="M64 98l16-21q3-4 8-4h14v25zM110 73h18q6 0 9 4l16 21h-43z" ${C}/><rect x="172" y="112" width="14" height="9" rx="3" ${D}/>
     <g class="s-rueda" style="transform-origin:58px 142px"><circle cx="58" cy="142" r="18" ${O}/><circle cx="58" cy="142" r="9" ${C}/><path d="M58 126v32M42 142h32" ${linea('t', 3)}/></g><g class="s-rueda" style="transform-origin:148px 142px"><circle cx="148" cy="142" r="18" ${O}/><circle cx="148" cy="142" r="9" ${C}/><path d="M148 126v32M132 142h32" ${linea('t', 3)}/></g></g>`,
+  papeleo: `<g transform="translate(18 -6) scale(.9)"><ellipse cx="96" cy="176" rx="74" ry="8" ${O}/><path d="M36 30h82l24 24v120H36z" ${C}/><path d="M118 30v24h24z" ${O}/><path d="M52 58h48M52 76h72M52 94h36M52 112h28" ${linea('o', 6)}/><g class="s-marca"><circle cx="112" cy="140" r="20" ${linea('d', 6)}/><path d="M103 140l7 7 12-14" ${linea('d', 6)}/></g>
+    <g class="s-sello"><path d="M97 26a15 15 0 0 1 30 0c0 12-9 14-6 32h13a8 8 0 0 1 8 8v14H82V66a8 8 0 0 1 8-8h13c3-18-6-20-6-32z" ${T}/><rect x="82" y="80" width="60" height="9" rx="2" ${D}/></g><path d="M158 168l18-86 12 3-18 85-9 9z" ${D}/><path d="M158 168l3 11 9-9z" ${T}/></g>`,
+  cuidado: `<ellipse cx="100" cy="182" rx="74" ry="7" ${O}/><path d="M150 32h18a5 5 0 0 1 5 5v118a5 5 0 0 1-5 5h-6V40h-12zM138 48h26M138 64h26M138 80h26M138 96h26M138 112h26M138 128h26M138 144h26" fill="none" stroke="var(--d)" stroke-width="7" stroke-linecap="round"/>
+    <g class="s-tij" style="transform-origin:84px 100px"><path d="M80 102L98 20q12 8 9 24L90 108z" ${C}/><path d="M86 96l-22 36" ${linea('t', 11)}/><circle cx="54" cy="150" r="19" ${linea('t', 11)}/></g><g class="s-tij s-tij2" style="transform-origin:84px 100px"><path d="M88 102L70 20q-12 8-9 24l17 64z" ${T}/><path d="M82 96l22 36" ${linea('t', 11)}/><circle cx="114" cy="150" r="19" ${linea('t', 11)}/></g><circle cx="84" cy="100" r="6" ${D}/><path class="s-chispa" d="M30 48v20M20 58h20M34 92v12M28 98h12" ${linea('t', 5)}/>`,
+  mascota: `<ellipse cx="100" cy="174" rx="76" ry="8" ${O}/><path class="s-cola" style="transform-origin:138px 156px" d="M136 156q34-4 32-42" ${linea('t', 14)}/><path d="M58 172c-6-46 12-66 42-66s48 20 42 66z" ${T}/><path d="M82 172c-4-24 4-36 18-36s22 12 18 36z" ${C}/><path d="M56 66c0-26 18-40 44-40s44 14 44 40c0 28-16 54-44 54S56 94 56 66z" ${C}/><path d="M66 36C44 30 32 46 32 68c0 18 6 32 15 32 12 0 14-32 26-48zM134 36c22-6 34 10 34 32 0 18-6 32-15 32-12 0-14-32-26-48z" ${T}/>
+    <circle cx="82" cy="66" r="6" ${O}/><circle cx="118" cy="66" r="6" ${O}/><path class="s-lengua" d="M92 96h16v12a8 8 0 0 1-16 0z" ${D}/><path d="M89 78h22c0 9-5 13-11 13s-11-4-11-13z" ${O}/><path d="M100 90q-2 9-13 7M100 90q2 9 13 7" ${linea('o', 4)}/><path d="M68 122q32 14 64 0" ${linea('d', 9)}/><circle cx="100" cy="136" r="7" ${D}/><path d="M18 160h34l5 14H13z" ${D}/><path d="M22 160q13-14 26 0z" ${C}/>`,
+  compras: `<ellipse cx="100" cy="178" rx="74" ry="8" ${O}/><path d="M60 88L44 34q6-14 22-12l22 66z" ${D}/><path d="M54 40l12-5M59 54l12-5M64 68l12-5" ${linea('o', 4)}/><g class="s-hojas" style="transform-origin:112px 84px" ${C}><path d="M106 88C90 62 92 38 100 24c12 14 16 38 14 64z"/><path d="M110 88c2-26 14-42 30-48 4 18-6 38-20 50z"/></g><rect x="130" y="52" width="22" height="40" rx="4" ${T}/><rect x="130" y="60" width="22" height="12" ${D}/>
+    <path d="M38 80h124l9 96H29z" ${T}/><path d="M38 80h124l1.500 14h-127z" ${O} opacity=".25"/><path d="M72 104V92M128 104V92M72 104a28 28 0 0 0 56 0" ${linea('d', 8)}/><g class="s-etiqueta" style="transform-origin:150px 96px"><path d="M150 96v18" ${linea('o', 4)}/><path d="M150 108l15 12v32h-30v-32z" ${D}/><circle cx="150" cy="120" r="3.500" ${O}/></g>`,
+  familia: `<ellipse cx="100" cy="174" rx="82" ry="8" ${O}/><circle cx="52" cy="78" r="22" ${T}/><path d="M20 172v-36a32 32 0 0 1 64 0v36z" ${T}/><circle cx="148" cy="82" r="20" ${C}/><path d="M118 172v-34a30 30 0 0 1 60 0v34z" ${C}/><path d="M126 82a22 22 0 0 1 44 0v14h-8V82h-28v14h-8z" ${O}/><g class="s-peque"><circle cx="100" cy="118" r="17" ${O}/><path d="M76 174v-12a24 24 0 0 1 48 0v12z" ${D}/><path d="M92 104q4-12 14-8" ${linea('o', 5)}/></g><path class="s-late" d="M100 70S70 52 70 32a15 15 0 0 1 30-5 15 15 0 0 1 30 5c0 20-30 38-30 38z" ${D}/>`,
   recuerdo: `<ellipse cx="100" cy="170" rx="66" ry="8" ${O}/><circle class="s-luz-v" cx="100" cy="58" r="46" ${D} opacity=".22"/><path d="M78 92q6-7 22-7t22 7v74H78z" ${T}/><path d="M78 92q6 9 12 4t10 6 11-5 11-5v-3q-6-4-22-4t-22 4z" ${C}/><path d="M100 86V72" ${linea('o', 4)}/><g class="s-llama" ${D}><path d="M100 76q-15-15 0-40 15 25 0 40"/></g><path d="M62 166h76v8H62z" ${C}/>
     <path d="M150 168q-2-34 14-48M156 142q-16 0-18-14 16 0 18 14zM160 128q14 0 18-14-16 0-18 14z" ${linea('c', 4)}/>`,
   casa: `<path d="M0 164h200v36H0z" ${O}/><path d="M128 40h18v34h-18z" ${O}/><g class="s-humo" ${C}><circle cx="138" cy="30" r="8"/><circle cx="148" cy="16" r="6"/></g><path d="M44 92h112v72H44z" ${T}/><path d="M28 96l72-62 72 62z" ${D}/><rect x="88" y="120" width="26" height="44" ${O}/><rect class="s-luz" x="56" y="106" width="22" height="22" ${C}/><rect class="s-luz2" x="124" y="106" width="22" height="22" ${C}/><circle cx="107" cy="143" r="2.500" ${C}/>
@@ -613,6 +667,36 @@ const O = {
     `<path d="M-8-17H8L17 2h-34z" ${f(b)}/><path d="M0 2v16M-8 18H8" ${l(a, 4)}/>`,
     `<circle cx="-11" r="8" ${l(a, 5)}/><path d="M-3 0h22v8M11 0v6" ${l(a, 5)}/>`,
     `<path d="M-14-9H9V5a9 9 0 0 1-9 9h-5a9 9 0 0 1-9-9z" ${f(a)}/><path d="M9-5h5v9H9" ${l(a, 4)}/><path d="M-7-14v-4M1-14v-4" ${l(b, 3)}/>`],
+  papeleo: (a, b) => [
+    `<path d="M-15-20H7l9 9v31h-31z" ${f(a)}/><path d="M-8-6H8M-8 3H8M-8 12h9" ${l(b, 3)}/>`,
+    `<path d="M-6-19H6c2 7-3 9-1 17h9a4 4 0 0 1 4 4v7h-36V2a4 4 0 0 1 4-4h9c2-8-3-10-1-17z" ${f(b)}/><path d="M-17 16h34" ${l(a, 4)}/>`,
+    `<rect x="-21" y="-14" width="42" height="28" rx="4" ${f(a)}/><circle cx="-10" cy="-2" r="5" ${f(b)}/><path d="M2-5h12M2 3h12M-15 8h9" ${l(b, 3)}/>`,
+    `<path d="M-4 18l-3-9L10-18l7 4L1 13z" ${f(b)}/><path d="M-16 19h18" ${l(a, 3)}/>`,
+    `<circle r="17" ${l(a, 4)}/><path d="M-7 0l5 5L8-6" ${l(a, 4)}/>`],
+  cuidado: (a, b) => [
+    `<path d="M-5 5L8-19M5 5L-8-19" ${l(a, 4)}/><circle cx="-8" cy="11" r="6" ${l(a, 4)}/><circle cx="8" cy="11" r="6" ${l(a, 4)}/>`,
+    `<path d="M-19-10h38v7h-38z" ${f(b)}/><path d="M-16-3V10M-8-3V10M0-3V10M8-3V10M16-3V10" ${l(b, 4)}/>`,
+    `<path d="M-4-20h8l2 17H-6z" ${f(a)}/><rect x="-10" y="-3" width="20" height="21" rx="5" ${f(b)}/>`,
+    `<circle cx="-7" cy="5" r="11" ${l(b, 3)}/><circle cx="10" cy="-9" r="7" ${l(b, 3)}/><circle cx="12" cy="11" r="4" ${f(a)}/>`,
+    `<path d="M0-18l4 14 14 4-14 4-4 14-4-14-14-4 14-4z" ${f(a)}/>`],
+  mascota: (a, b) => [
+    `<path d="M0-1c-8 0-13 8-13 13 0 7 8 7 13 4 5 3 13 3 13-4 0-5-5-13-13-13z" ${f(a)}/><g ${f(a)}><circle cx="-15" cy="-4" r="4.500"/><circle cx="-6" cy="-14" r="5"/><circle cx="6" cy="-14" r="5"/><circle cx="15" cy="-4" r="4.500"/></g>`,
+    `<path d="M-9 0H9" ${l(b, 9)}/><g ${f(b)}><circle cx="-14" cy="-5" r="6"/><circle cx="-14" cy="5" r="6"/><circle cx="14" cy="-5" r="6"/><circle cx="14" cy="5" r="6"/></g>`,
+    `<path d="M-20 0C-8-16 8-12 13-2l9-8v20l-9-8C8 12-8 16-20 0z" ${f(a)}/><circle cx="-9" cy="-2" r="2.500" ${f(b)}/>`,
+    `<path d="M-15-2h30l6 17h-42z" ${f(a)}/><path d="M-11-3Q0-16 11-3z" ${f(b)}/>`,
+    `<circle r="16" ${f(b)}/><path d="M-15-4C-4-6 4 4 4 15M-6-15C-4-4 6 4 15 4" ${l(a, 3)}/>`],
+  compras: (a, b) => [
+    `<path d="M-15-7h30l3 26h-36z" ${f(a)}/><path d="M-7-1v-9a7 7 0 0 1 14 0v9" ${l(b, 3.500)}/>`,
+    `<path d="M-20-13h7l6 21h19l5-15h-26" ${l(b, 4)}/><circle cx="-5" cy="16" r="4" ${f(a)}/><circle cx="10" cy="16" r="4" ${f(a)}/>`,
+    `<path d="M2-19h16v16L0 18-18 0z" ${f(a)}/><circle cx="10" cy="-11" r="3.500" ${f(b)}/>`,
+    `<circle cx="-7" cy="6" r="11" ${f(b)}/><path d="M-6-5q2-9 9-11" ${l(a, 3.500)}/><path d="M4-5c8 0 14 5 14 12S13 18 8 18" ${l(a, 4)}/>`,
+    `<path d="M-14 19v-38l5 4 5-4 4 4 5-4 5 4 4-4v38l-4-4-5 4-5-4-4 4-5-4z" ${f(b)}/><path d="M-7-6H7M-7 3H7" ${l(a, 3)}/>`],
+  familia: (a, b) => [
+    `<path d="M0 17S-19 6-19-6A9.500 9.500 0 0 1 0-10 9.500 9.500 0 0 1 19-6C19 6 0 17 0 17z" ${f(a)}/>`,
+    `<circle cx="-8" cy="-9" r="6" ${f(b)}/><path d="M-18 16V9a10 10 0 0 1 20 0v7z" ${f(b)}/><circle cx="11" cy="-1" r="5" ${f(a)}/><path d="M3 16v-2a8 8 0 0 1 16 0v2z" ${f(a)}/>`,
+    `<rect x="-19" y="-15" width="38" height="31" rx="3" ${f(a)}/><path d="M-13 9l9-12 7 8 4-4 6 8z" ${f(b)}/><circle cx="8" cy="-7" r="3" ${f(b)}/>`,
+    `<path d="M-17-3h34c0 12-6 19-17 19S-17 9-17-3z" ${f(b)}/><path d="M-7-9q-4-4 0-8M4-9q-4-4 0-8" ${l(a, 3)}/>`,
+    `<circle cx="-6" cy="-3" r="9" ${l(a, 4)}/><circle cx="7" cy="4" r="9" ${l(b, 4)}/>`],
   recuerdo: (a, b) => [
     `<path d="M-7-2H7v20H-7z" ${f(b)}/><path d="M0-20q8 8 0 15-8-7 0-15z" ${f(a)}/>`,
     `<path d="M0-15L4-4 15 0 4 4 0 15-4 4-15 0-4-4z" ${f(b)}/>`,
@@ -632,7 +716,7 @@ const tonos = ([a, t]) => clara(t) ? [mezcla(a, 0, .17), mezcla(a, 255, .1)] : [
 
 // Las reglas .f-<temática>::before; el movimiento está en el CSS
 function ponFondos(colores) {
-  const url = (t, a, b) => `url("data:image/svg+xml,${encodeURIComponent(dibujo(t, a, b))}")`, st = document.createElement('style');
+  const url = (t, a, b) => `url("data:image/svg+xml,${encodeURIComponent(dibujo(t, a, b))}")`, st = document.getElementById('papeles') ?? document.createElement('style'); st.id = 'papeles';
   const regla = (t, u) => `.f-${t}::before{background-image:${u}}`;
   st.textContent = Object.entries(colores).map(([t, c]) => regla(t, url(t, ...tonos(c)))).join('') + regla('lista', url('lista', 'rgb(255 255 255 / .07)', 'rgb(255 255 255 / .05)')) + `.dia .f-lista::before{background-image:${url('lista', 'rgb(20 22 26 / .06)', 'rgb(20 22 26 / .045)')}}`;
   document.head.append(st);
