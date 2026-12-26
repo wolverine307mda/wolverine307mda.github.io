@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Quedar, el hueco que tenéis todos</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Quedar, el hueco que tenéis todos">
+<meta property="og:description" content="Junta los horarios de tu grupo y os enseña los ratos que tenéis libres todos.">
+<meta property="og:image" content="https://wolvem.dev/now/img/compartir-quedar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://wolvem.dev/now/quedar/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#325ff0">
+<meta name="description" content="Quedar junta los horarios de tu grupo y os enseña los ratos que tenéis libres todos. Nadie ve en qué andas.">
+<link rel="icon" href="../img/icono.svg">
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url(../img/bricolage.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+:root{--sale:cubic-bezier(.2,.8,.2,1);--bota:linear(0,.22 6%,.75 17%,1.08 27%,1.12 33%,1.03 48%,.985 60%,1);--cae:linear(0,.06 12%,.25 25%,.56 37%,1 50%,.86 58%,.8 64%,.86 71%,1 80%,.96 88%,1);--m:clamp(20px,3.4vw,56px);--r:32px;--noche:#212329;--gris:#3a3c43;--lima:#b5f02c;--lt:#162000;color-scheme:light}
+*,::before,::after{box-sizing:border-box}
+*{min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--noche);color:#fff;font:18px/1.5 "Bricolage Grotesque",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}
+ul{list-style:none}
+img{display:block;width:100%;height:auto}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+a{color:inherit}
+:focus-visible{outline:4px solid currentColor;outline-offset:4px}
+h1,h2{font-weight:800;font-stretch:78%;letter-spacing:-.022em;line-height:.9}
+h2{font-size:clamp(44px,6.7vw,112px);text-wrap:balance}
+h3{font-weight:800;font-stretch:84%;font-size:clamp(28px,2.9vw,44px);letter-spacing:-.022em;line-height:1;text-wrap:balance}
+.p{position:relative;background:var(--a);color:var(--t);padding:clamp(72px,9vw,136px) var(--m);overflow:hidden;overflow:clip}
+.tt{--o:color-mix(in oklab,var(--a),#000 46%);--c:color-mix(in oklab,var(--a),#fff 76%)}
+.toca{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 30px;border-radius:99px;background:var(--b,#16181d);color:var(--bt,#fff);font-weight:750;text-decoration:none;transition:transform .25s var(--bota),background-color .2s,color .2s}
+.toca:hover{transform:scale(1.04)}.toca:active{transform:scale(.96)}
+.cara{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--g);color:#16181d;font-weight:800;font-size:18px;font-style:normal;line-height:1}
+.fo{isolation:isolate}
+.fo::before{content:"";position:absolute;inset:-240px;z-index:-1;background-size:240px;animation:papel-pintado 40s linear infinite}
+@keyframes papel-pintado{to{transform:translate(240px,240px)}}
+.escena{display:block;width:100%;height:100%;overflow:visible}
+.solo-voz{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Portada: el chat de siempre, amontonándose */
+.portada{--a:#325ff0;--t:#fff;min-height:100svh;padding-top:0;padding-bottom:0;display:grid;grid-template-rows:auto auto 1fr}
+nav{display:flex;align-items:center;gap:28px;height:84px;font-weight:650;font-size:16px;position:relative;z-index:2}
+nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}
+nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}
+nav .marca{margin-right:auto;gap:12px;font-weight:800;font-size:24px;letter-spacing:-.03em;text-decoration:none!important}
+nav img{width:40px;height:40px}
+.dice{display:grid;grid-template-columns:max-content minmax(0,24em);justify-content:space-between;gap:32px 4vw;align-items:end;padding-top:clamp(12px,3svh,40px)}
+h1{font-size:min(15.6vw,31svh);line-height:.82;margin-left:-.03em}
+h1 span{display:block;overflow:hidden;padding:.06em .08em .16em 0;margin-bottom:-.18em;white-space:nowrap}
+h1 i{display:block;font-style:normal}
+.dice p{font-size:clamp(19px,1.6vw,24px);line-height:1.35;font-weight:550;margin-bottom:28px}
+.dice .toca{--b:#fff;--bt:#16181d}
+.chat{display:flex;flex-wrap:wrap-reverse;align-content:flex-start;justify-content:center;gap:10px;padding:28px 0 26px;min-height:210px}
+.chat li{display:flex;align-items:center;gap:12px;padding:9px 24px 9px 9px;border-radius:99px;background:var(--g);color:#16181d;font-weight:700;font-size:clamp(17px,1.65vw,25px);line-height:1.1;rotate:var(--v);translate:0 calc(var(--baja,0)*var(--f)*1px)}
+.chat .cara{background:#16181d;color:#fff}
+.js .chat li{animation:cae 1.1s calc(.5s + var(--i)*.24s) var(--cae) backwards}
+@keyframes cae{from{transform:translateY(-110svh) rotate(calc(var(--v)*-5))}}
+
+/* El sábado de seis personas: se quitan los motivos, se juntan y sale el hueco */
+.sabado{position:relative;height:560vh;--q:0;--j:0;--l:0;--k:0}
+.fija{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--noche);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:6vw;align-items:center;padding:0 var(--m)}
+.pasos{display:grid}
+.paso{grid-area:1/1;align-self:center;opacity:0;transform:translateY(40px);transition:opacity .25s,transform .5s var(--sale);visibility:hidden}
+.paso p{margin-top:28px;font-size:20px;max-width:25em}
+.sabado[data-n="0"] .paso:nth-child(1),.sabado[data-n="1"] .paso:nth-child(2),.sabado[data-n="2"] .paso:nth-child(3){opacity:1;transform:none;visibility:visible;transition-delay:.12s}
+.mesa{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px 10px}
+.caras{grid-column:2;position:relative;height:72px;font-weight:700;font-size:16px;text-align:center}
+.caras span{position:absolute;left:calc((100%/6*(var(--i) + .5))*(1 - var(--j)) + (50% + (var(--i) - 2.5)*34px)*var(--j));transform:translateX(-50%);display:grid;justify-items:center;gap:4px}
+.caras .cara{box-sizing:content-box;border:4px solid var(--noche)}
+.caras small{font-size:15px;opacity:calc(1 - var(--j)*3)}
+.horas{position:relative;font-weight:700;font-size:16px;text-align:right}
+.horas span{position:absolute;right:0;transform:translateY(-50%)}
+.dia{position:relative;height:min(62svh,620px);background:var(--gris);--rd:var(--r);border-radius:var(--rd)}
+.luz{position:absolute;inset:0;border-radius:inherit;background:var(--lima);opacity:var(--l)}
+.dia>i{position:absolute;top:var(--y);height:var(--h);left:calc(100%/6*var(--i)*(1 - var(--j)) + 4px*(1 - var(--j)));width:calc((100%/6 - 8px)*(1 - var(--j)) + 100%*var(--j));border-radius:calc(16px*(1 - var(--j)));background:color-mix(in oklab,var(--g),#2c2e35 calc(var(--l)*100%));color:#16181d;font-style:normal;display:grid;place-items:center}
+.dia>i.arriba{border-radius:calc(16px*(1 - var(--j)) + var(--rd)*var(--j)) calc(16px*(1 - var(--j)) + var(--rd)*var(--j)) calc(16px*(1 - var(--j))) calc(16px*(1 - var(--j)))}
+.dia>i b{--mio:clamp(0,var(--q)*2.1 - var(--i)*.2,1);font-weight:750;font-size:17px;line-height:1;transform:translateY(calc(var(--mio)*var(--mio)*110svh)) rotate(calc(var(--mio)*(var(--i) - 2.2)*38deg));color:color-mix(in oklab,#16181d,var(--g) calc(min(1,var(--mio)*8)*100%))}
+.hora-hueco{position:absolute;left:0;right:0;top:var(--y);height:var(--h);display:flex;align-items:center;padding:0 22px;color:var(--lt);font-weight:800;font-size:clamp(17px,1.7vw,24px);letter-spacing:-.02em;opacity:calc(var(--l)*2 - 1)}
+.todo{position:absolute;inset:0;background:var(--lima);color:var(--lt);opacity:min(1,calc(var(--k)*30));clip-path:inset(calc(var(--t1,60vh)*(1 - var(--k))) calc(var(--r1,0px)*(1 - var(--k))) calc(var(--b1,10vh)*(1 - var(--k))) calc(var(--l1,50vw)*(1 - var(--k))) round calc(32px*(1 - var(--k))));display:grid;align-content:center;padding:0 var(--m);pointer-events:none}
+.todo>div{transform-origin:left center;transform:translate(calc(var(--l1,0px)*(1 - var(--k))),calc((var(--t1,0px) - var(--b1,0px))/2*(1 - var(--k)))) scale(calc(.16 + .84*var(--k)))}
+.todo h2{font-size:min(39vw,60svh);line-height:.78;letter-spacing:-.04em;font-stretch:76%;font-variant-numeric:tabular-nums;margin-left:-.03em}
+.todo p{font-weight:750;font-size:clamp(26px,4vw,64px);letter-spacing:-.03em;line-height:1.02;margin-top:clamp(20px,4svh,48px);opacity:calc(var(--k)*4 - 3)}
+
+/* Tu semana encima de la suya */
+.prueba{--a:#16181d;--t:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px 6vw;align-items:start}
+.prueba .lado{position:sticky;top:48px}
+.prueba .lado>p{margin:26px 0 24px;font-size:20px;max-width:26em}
+.botones{display:flex;flex-wrap:wrap;gap:8px}
+.botones button{min-height:48px;padding:0 18px;border-radius:99px;background:var(--gris);font-weight:650;font-size:16px;transition:background-color .2s,color .2s,transform .25s var(--bota)}
+.botones button:active{transform:scale(.95)}
+.botones [aria-pressed=true]{background:#fff;color:#16181d}
+.botones.gente{margin-top:20px;gap:6px}
+.gente button{display:flex;align-items:center;gap:7px;padding:0 12px 0 5px}
+.gente .cara{width:34px;height:34px;font-size:15px;transition:background-color .2s}
+.gente [aria-pressed=true]{background:var(--gris);color:#fff}
+.gente [aria-pressed=false]{background:none;text-decoration:line-through}.gente [aria-pressed=false] .cara{background:var(--gris);color:#fff}
+.sale{margin-top:34px;min-height:168px}
+.sale strong{display:block;font-weight:800;font-stretch:78%;font-size:clamp(40px,5.6vw,92px);letter-spacing:-.03em;line-height:.92;color:var(--lima)}
+.sale strong span{display:block;white-space:nowrap}
+.sale p{margin-top:12px;font-size:20px;font-weight:600}
+.salta strong{animation:brota .5s var(--bota)}
+@keyframes brota{from{transform:scale(.8) translateY(20px);opacity:0}}
+.semana{display:grid;grid-template-columns:26px repeat(7,minmax(0,1fr));gap:0 clamp(4px,.6vw,8px);user-select:none;-webkit-user-select:none}
+.semana .dd{text-align:center;font-weight:700;font-size:16px;padding-bottom:10px}
+.semana .hh{position:relative;font-weight:700;font-size:15px;text-align:right}
+.semana .hh span{position:absolute;right:0;transform:translateY(-50%);line-height:1}
+.col{display:grid;grid-auto-rows:clamp(30px,4.9svh,42px);background:var(--noche);border-radius:16px;overflow:hidden}
+.col button{position:relative;background:var(--g,transparent);transition:background-color .28s calc(var(--w,0)*26ms) var(--sale)}
+.col button::after{content:"";position:absolute;inset:3px;border-radius:9px;background:#fff;opacity:0;transform:scale(.4);transition:opacity .2s,transform .35s var(--bota)}
+.col .mia::after{opacity:.3;transform:none}.col .mia.falto::after{opacity:1}
+.col button:hover::after{opacity:.16;transform:none}.col .mia:hover::after{opacity:.55}
+.col button:focus-visible{outline-offset:-4px;z-index:1}
+
+/* El plan: un cartel que cambia con lo que propones */
+.plan{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:5vw;align-items:center}
+.plan>*{position:relative}
+.plan .lado p{margin:26px 0 28px;font-size:20px;font-weight:550;max-width:25em}
+.plan .botones button{background:color-mix(in oklab,var(--t) 16%,var(--a));color:var(--t)}
+.plan .botones [aria-pressed=true]{background:var(--t);color:var(--a)}
+.ola{position:absolute!important;inset:0;z-index:-1;animation:ola .6s var(--sale) both}
+@keyframes ola{from{clip-path:circle(0 at var(--x) var(--yy))}to{clip-path:circle(150% at var(--x) var(--yy))}}
+.cartel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2vh 24px;align-items:end}
+.cartel>b{grid-column:1/-1;font-weight:800;font-stretch:76%;font-size:clamp(116px,17vw,290px);letter-spacing:-.035em;line-height:.76;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cartel strong{display:block;font-weight:800;font-stretch:82%;font-size:clamp(30px,3.4vw,54px);letter-spacing:-.04em;line-height:.98}
+.cartel em{display:block;font-style:normal;font-weight:600;margin-top:10px;font-size:20px}
+.arte{width:100%;max-width:340px;aspect-ratio:1;justify-self:end}
+.van{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;margin-top:14px}
+.van ul{display:flex;gap:6px}
+.van li{display:grid;justify-items:center;gap:6px;font-size:15px;font-weight:700;line-height:1;width:52px}
+.van .cara{width:50px;height:50px;font-size:21px;background:#fff}
+.van .quiza .cara{opacity:.55}.van .no .cara{opacity:.3;scale:.8}.van .no small{text-decoration:line-through}
+.van small{font-size:15px}
+.van .falta .cara{background:none;box-shadow:inset 0 0 0 4px var(--t);color:var(--t)}
+.van .toca{--b:var(--t);--bt:var(--a)}
+.salta>b,.salta .pie{animation:brota .55s var(--bota) backwards}.salta .pie{animation-delay:.07s}.salta .arte{animation:brota .6s .12s var(--bota) backwards}
+.salta li{animation:brota .5s calc(.25s + var(--i)*.09s) var(--bota) backwards}
+.brinca .cara{animation:brinca .6s var(--bota)}@keyframes brinca{from{transform:translateY(-60px) scale(1.5)}}
+.papel{position:fixed;z-index:9;width:14px;height:22px;border-radius:4px;pointer-events:none}
+
+/* Lo demás, en paneles */
+.paneles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.panel{position:relative;background:var(--a);color:var(--t);padding:clamp(36px,4vw,64px) var(--m);overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr);gap:32px;min-height:clamp(480px,43vw,640px)}
+.panel p{max-width:27em;margin-top:14px;font-weight:550}
+.a7{grid-column:span 7}.a5{grid-column:span 5}
+.mini{align-self:center;width:100%}
+.seis{display:flex;justify-content:center;gap:clamp(6px,1.2vw,18px)}
+.seis .cara{width:min(13.4%,96px);height:auto;aspect-ratio:1;font-size:clamp(22px,3vw,44px);background:#fff;animation:sube-baja 4s calc(var(--i)*.09s) var(--bota) infinite}
+.seis .cara:nth-child(5){background:var(--t);color:var(--a);animation-name:se-cae}
+@keyframes sube-baja{0%,40%,100%{transform:none}12%{transform:translateY(-34%)}}
+@keyframes se-cae{0%,8%,92%,100%{transform:none}28%,78%{transform:translateY(74%) rotate(24deg)}}
+.aviso{max-width:420px;margin:auto;background:#fff;color:#16181d;border-radius:26px;padding:16px 18px;display:grid;grid-template-columns:52px 1fr;gap:2px 14px;align-items:center;line-height:1.25;animation:llega 5s var(--sale) infinite}
+.aviso img{grid-row:span 2;width:52px;height:52px;border-radius:14px}
+.aviso strong{font-size:18px;letter-spacing:-.01em;align-self:end}.aviso span{font-size:16px;align-self:start}
+.aviso+.aviso{margin-top:12px;animation-delay:.35s}
+@keyframes llega{0%{transform:translateY(-70%) scale(.86);opacity:0}9%,88%{transform:none;opacity:1}100%{transform:scale(.96);opacity:0}}
+.llave{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:440px;margin:auto;font-weight:750;font-size:clamp(20px,1.8vw,26px);line-height:1.1}
+.llave i{flex:none;position:relative;width:132px;height:76px;border-radius:99px;background:var(--lima);animation:apaga-f 5s var(--sale) infinite}
+.llave i::after{content:"";position:absolute;left:8px;top:8px;width:60px;height:60px;border-radius:50%;background:#fff;transform:translateX(56px);animation:apaga 5s var(--sale) infinite}
+@keyframes apaga{0%,42%,96%,100%{transform:translateX(56px)}50%,88%{transform:none}}
+@keyframes apaga-f{0%,42%,96%,100%{background:var(--lima)}50%,88%{background:#00222f}}
+.grupos{position:relative;height:300px;max-width:560px;margin:auto}
+.grupos li{position:absolute;inset:0 0 auto;height:210px;border-radius:var(--r);background:var(--a);color:var(--t);padding:22px 26px;overflow:hidden;animation:baraja 9s calc(var(--i)*-3s) var(--sale) infinite}
+.grupos strong{display:block;font-weight:800;font-stretch:80%;font-size:clamp(28px,3vw,44px);letter-spacing:-.03em;line-height:1}
+.grupos span{font-weight:600}
+.grupos div{position:absolute;right:14px;bottom:-14px;width:140px;height:140px}
+@keyframes baraja{0%,27%{transform:none;z-index:3;opacity:1}31%{transform:translateX(-112%) rotate(-9deg);z-index:3;opacity:1}32%{transform:translateX(-112%) rotate(-9deg);z-index:0;opacity:0}36%,60%{transform:translateY(88px) scale(.88);z-index:1;opacity:1}66%,94%{transform:translateY(44px) scale(.94);z-index:2;opacity:1}100%{transform:none;z-index:3}}
+
+/* Cómo entran: carteles que se van tapando */
+.entrar{--a:var(--noche);--t:#fff;padding-bottom:clamp(40px,5vw,72px)}
+.monton{padding-bottom:1px}
+.hoja{position:sticky;top:calc(var(--i)*20px);height:min(86svh,760px);background:var(--a);color:var(--t);border-radius:var(--r) var(--r) 0 0;padding:clamp(32px,5vw,80px) var(--m) 0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:4vw;overflow:hidden}
+.hoja h3{font-size:clamp(42px,8.8vw,150px);font-stretch:78%;line-height:.88;letter-spacing:-.03em;max-width:6.4em}
+.hoja p{margin-top:clamp(22px,3vw,44px);font-size:clamp(20px,1.8vw,26px);line-height:1.35;font-weight:550;max-width:24em}
+.hoja img{width:min(100%,370px);justify-self:center;border-radius:28px 28px 0 0}
+.hoja .baja{height:100%;object-fit:cover;object-position:bottom;align-self:start}
+
+/* Final */
+.fin{--a:var(--lima);--t:var(--lt);min-height:88svh;display:grid;align-content:center}
+.fin h2{font-size:min(24vw,37svh);line-height:.84}
+.fin h2 span{display:block}
+.fin div{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;margin-top:44px}
+.fin p{font-size:20px;font-weight:550;max-width:27em}
+footer{background:#16181d;color:#fff;padding:36px var(--m);display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;font-size:17px}
+footer a{display:inline-flex;min-height:44px;align-items:center}
+footer span{margin-right:auto}
+
+.js h1 i{transform:translateY(112%);animation:asoma .9s .1s var(--sale) forwards}.js h1 span+span i{animation-delay:.21s}
+@keyframes asoma{to{transform:none}}
+.js .dice p,.js .dice .toca{animation:sube .7s .6s var(--sale) backwards}.js .dice .toca{animation-delay:.7s}
+@keyframes sube{from{transform:translateY(24px);opacity:0}}
+.js .e{opacity:0;transform:translateY(32px);transition:opacity .6s var(--sale),transform .8s var(--sale);transition-delay:calc(var(--n,0)*80ms)}
+.js .e.ya{opacity:1;transform:none}
+@keyframes vaiven{50%{transform:translateY(-12px)}}
+@keyframes crece{50%{transform:scaleY(.5)}}
+@keyframes humo{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-16px)}}
+@keyframes brinda1{0%,60%,100%{transform:none}75%{transform:translateX(9px) rotate(9deg)}}
+@keyframes brinda2{0%,60%,100%{transform:none}75%{transform:translateX(-9px) rotate(-9deg)}}
+@keyframes chispa{0%,66%,100%{opacity:0}76%,88%{opacity:1}}
+@keyframes llama{50%{transform:scale(.85,1.15)}}
+@keyframes papel{from{transform:translateY(-60px)}to{transform:translateY(150px)}}
+@keyframes avion{from{transform:translate(-90px,150px) rotate(-16deg)}to{transform:translate(260px,20px) rotate(-16deg)}}
+@keyframes nube{to{transform:translateX(200px)}}
+@keyframes late{0%,30%,100%{transform:none}10%{transform:scale(1.07)}20%{transform:scale(.99)}}
+@keyframes pulso{0%{stroke-dashoffset:1}60%,100%{stroke-dashoffset:0}}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes haz{50%{opacity:.6}}
+@keyframes hoja{0%,40%{transform:none}70%,100%{transform:scaleX(-1)}}
+@keyframes lapiz{50%{transform:translate(-14px,10px)}}
+@keyframes raya{to{stroke-dashoffset:-50}}
+@keyframes bache{50%{transform:translateY(-3px)}}
+@keyframes luz{0%,45%{fill:var(--c)}50%,95%{fill:var(--d)}}
+.escena *{transform-box:fill-box}
+.s-pesa{animation:vaiven 1.8s ease-in-out infinite}
+.s-barras rect{transform-origin:bottom;animation:crece 2.2s ease-in-out infinite}
+.s-barras rect:nth-child(2n){animation-delay:-.8s}
+.s-barras rect:nth-child(3){animation-delay:-1.4s}
+.s-humo{animation:humo 2.4s ease-out infinite}
+.s-copa1{animation:brinda1 2.8s var(--sale) infinite;transform-origin:bottom}
+.s-copa2{animation:brinda2 2.8s var(--sale) infinite;transform-origin:bottom}
+.s-chispa{animation:chispa 2.8s infinite}
+.s-llama path{animation:llama .5s infinite;transform-origin:bottom}
+.s-llama path:nth-child(2){animation-delay:-.2s}
+.s-papel *{animation:papel 3.4s linear infinite}
+.s-papel :nth-child(2n){animation-duration:2.6s;animation-delay:-1.3s}
+.s-avion{animation:avion 6s linear infinite}
+.s-nube{animation:nube 14s linear infinite}
+.s-late{animation:late 1.3s infinite;transform-origin:center}
+.s-pulso{stroke-dasharray:1;animation:pulso 2.6s linear infinite}
+.s-bobina{animation:gira 4s linear infinite;transform-origin:center}
+.s-haz{animation:haz .7s infinite}
+.s-hoja{transform-origin:left;animation:hoja 4s ease-in-out infinite}
+.s-lapiz{animation:lapiz 1.6s ease-in-out infinite}
+.s-raya{animation:raya .5s linear infinite}
+.s-coche{animation:bache .6s infinite}
+.s-coche .s-rueda{transform-box:view-box;animation:gira .7s linear infinite}
+.s-luz{animation:luz 5s infinite}
+.s-luz2{animation:luz 7s -3s infinite}
+
+@media(max-width:860px){
+  body{font-size:17px}
+  nav{gap:20px;height:76px}nav a:nth-child(2){display:none}
+  h1{font-size:21.4vw}
+  .dice{grid-template-columns:minmax(0,1fr);gap:22px}.dice p{margin-bottom:22px}.dice .toca{width:100%}
+  .chat{gap:8px;padding:30px 0 22px}.chat li{font-size:17px;padding:6px 18px 6px 6px;gap:9px}.chat .cara{width:36px;height:36px;font-size:16px}
+  .fija{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:18px;padding-top:28px;padding-bottom:24px}
+  .paso{align-self:start}.paso p{font-size:18px;margin-top:14px}.pasos{min-height:186px}
+  .mesa{height:100%;grid-template-rows:auto minmax(0,1fr);gap:6px 8px}.dia{height:100%;--rd:24px}
+  .caras .cara{width:36px;height:36px;font-size:16px}.caras{height:64px}.caras span{left:calc((100%/6*(var(--i) + .5))*(1 - var(--j)) + (50% + (var(--i) - 2.5)*28px)*var(--j))}
+  .dia>i b{writing-mode:vertical-rl;font-size:15px}
+  .todo h2{font-size:41vw}
+  .prueba,.plan{grid-template-columns:minmax(0,1fr)}.prueba .lado{display:contents}.prueba .lado>*{margin:0}
+  .prueba{gap:20px}.prueba .lado>p{margin:0}.semana{order:3}.sale{order:4;position:sticky;bottom:0;z-index:2;min-height:0;margin:0 calc(var(--m)*-1)!important;padding:14px var(--m) 18px;background:var(--a)}.sale strong{font-size:clamp(30px,9.4vw,44px)}.sale strong span{display:inline}.sale p{font-size:17px;margin-top:6px;line-height:1.3;min-height:2.6em}.gente{order:2}
+  .plan{min-height:0;gap:44px}
+  .cartel>b{font-size:39vw}.van ul{width:100%;justify-content:space-between;gap:2px}.van li{width:auto}.van .cara{width:46px;height:46px}.van .toca{width:100%}
+  .a7,.a5{grid-column:1/-1}.panel{min-height:460px}
+  .hoja{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:26px;height:min(88svh,720px);top:calc(var(--i)*12px)}.hoja p{font-size:18px;margin-top:14px}.hoja img{width:min(74%,290px)}
+  .fin h2{font-size:22.5vw}.fin .toca{width:100%}
+}
+@media(max-width:520px){.chat li:nth-child(n+7){display:none}}
+@media(max-width:350px){.dice p{font-size:18px}.paso h2{font-size:38px}.gente button{font-size:15px;padding-right:12px}.caras small{font-size:14px}}
+@media(prefers-reduced-motion:reduce){
+  *,::before,::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}
+  .js h1 i,.js .e{transform:none;opacity:1}
+  .sabado{height:auto}.fija{position:static;height:auto;padding-block:72px}.pasos{gap:44px}.paso,.sabado .paso{grid-area:auto;opacity:1;transform:none;visibility:visible}.dia{height:480px}
+  .todo{position:static;grid-column:1/-1;margin:0 calc(var(--m)*-1) -72px;padding-block:72px}
+  .grupos li{transform:translateY(calc(var(--i)*44px)) scale(calc(1 - var(--i)*.06));z-index:calc(3 - var(--i))}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header class="p portada" id="inicio">
+  <nav aria-label="Secciones"><a class="marca" href="../"><img src="../img/icono.svg" alt="" width="40" height="40">Now</a><a href="#prueba">Pruébalo</a><a href="#empezar">Empezar</a></nav>
+  <div class="dice">
+    <h1><span><i>¿Cuándo</i></span><span><i>quedamos?</i></span></h1>
+    <div><p>Quedar es la parte de Now que junta los horarios de tu grupo y os enseña los ratos que tenéis libres todos.</p><a class="toca" href="#sabado">Buscar el hueco</a></div>
+  </div>
+  <ul class="chat" id="chat" aria-label="El chat de siempre"></ul>
+</header>
+<main>
+<section class="sabado" id="sabado" data-n="0" aria-label="Cómo encuentra el hueco">
+  <div class="fija">
+    <div class="pasos">
+      <div class="paso"><h2>Seis amigos, seis sábados</h2><p>Cada uno tiene en Now su horario y sus planes, o pinta sus horas en un momento.</p></div>
+      <div class="paso"><h2>El motivo no lo ve nadie</h2><p>Al grupo solo le llega libre u ocupado. Ni el qué, ni el dónde, ni con quién.</p></div>
+      <div class="paso"><h2>Uno encima de otro</h2><p>Donde alguien no puede, se tapa. Lo que se queda sin tapar es vuestro.</p></div>
+    </div>
+    <div class="mesa" id="mesa" aria-hidden="true"><div class="caras"></div><div class="horas"></div><div class="dia"></div></div>
+    <div class="todo" id="todo"><div><h2>21:30</h2><p>El sábado podéis todos</p></div></div>
+  </div>
+</section>
+
+<section class="p prueba" id="prueba">
+  <div class="lado">
+    <h2 class="e">Ahora con tu semana</h2>
+    <p class="e" style="--n:1">Marca las horas en que no puedes. Lo verde es lo que os queda libre a todos.</p>
+    <div class="botones e" style="--n:2" id="puestas" role="group" aria-label="Rellenar tu semana"></div>
+    <div class="botones gente e" style="--n:3" id="gente" role="group" aria-label="Quién viene"></div>
+    <div class="sale" id="sale" aria-live="polite"><strong></strong><p></p></div>
+  </div>
+  <div class="semana e" style="--n:1" id="semana" role="group" aria-label="Tu semana, de 9 a 0"></div>
+</section>
+
+<section class="p plan tt fo" id="plan">
+  <div class="lado">
+    <h2 class="e">Propón algo y a ver quién viene</h2>
+    <p class="e" style="--n:1">El hueco se convierte en un plan. Cada uno dice si va, y a quien se apunta le sale en su calendario.</p>
+    <div class="botones e" style="--n:2" id="planes" role="group" aria-label="Qué hacéis"></div>
+  </div>
+  <div class="cartel" id="cartel"><b></b><div class="pie"><strong></strong><em></em></div><div class="arte"></div><div class="van"><ul></ul><button class="toca" type="button" id="voy" aria-pressed="false">Me apunto</button></div></div>
+</section>
+
+<section aria-label="Más cosas que hace">
+  <div class="paneles">
+    <article class="panel a7" style="--a:#ff5b2e;--t:#1c0600"><div class="e"><h3>Si solo falta uno, también te lo dice</h3><p>Desde cuatro personas, salen los ratos en que podéis casi todos, con el nombre de quien falta.</p></div><div class="mini seis" aria-hidden="true" id="seis"></div></article>
+    <article class="panel a5" style="--a:#ff6bb3;--t:#2c0016"><div class="e"><h3>El móvil te avisa</h3><p>Cuando alguien propone un plan y cuando se cancela.</p></div><div class="mini" aria-hidden="true"><div class="aviso"><img src="../img/icono.svg" alt=""><strong>Cenas del barrio</strong><span>Nora propone cena el sábado, 21:30</span></div><div class="aviso"><img src="../img/icono.svg" alt=""><strong>Pádel de los jueves</strong><span>Iván propone partido el jueves, 20:00</span></div></div></article>
+    <article class="panel a5" style="--a:#25c8ff;--t:#00222f"><div class="e"><h3>Tus horas las enseñas tú</h3><p>En cada grupo decides si se ven. Las apagas y sigues dentro.</p></div><div class="mini llave" aria-hidden="true">Enseñar mis horas al grupo<i></i></div></article>
+    <article class="panel a7" style="--a:#4a1c33;--t:#fff"><div class="e"><h3>Un grupo para cada cosa</h3><p>Los de las cenas, los del pádel, los del viaje. Cada uno con su gente y sus huecos.</p></div><ul class="mini grupos" aria-hidden="true" id="grupos"></ul></article>
+  </div>
+</section>
+
+<section aria-labelledby="t-entrar">
+  <div class="p entrar"><h2 id="t-entrar" class="e">Les pasas un enlace</h2></div>
+  <div class="monton">
+    <div class="hoja" style="--i:0;--a:#ffc21a;--t:#221400"><div><h3>Lo abren y ya está</h3><p>Va en el navegador, en iPhone, Android u ordenador. No hay que bajarse nada.</p></div><img src="../img/c-unirse.webp" alt="Invitación: Olga te invita a Cenas del barrio, y los campos para crear la cuenta" width="780" height="1688" loading="lazy"></div>
+    <div class="hoja" style="--i:1;--a:#ff5b2e;--t:#1c0600"><div><h3>Un código al correo</h3><p>Con eso confirman que son ellos y entran directos en tu grupo.</p></div><img class="baja" src="../img/c-codigo.webp" alt="Pantalla para escribir el código que llega al correo" width="780" height="1688" loading="lazy"></div>
+    <div class="hoja" style="--i:2;--a:#ff6bb3;--t:#2c0016"><div><h3>Pintan su semana</h3><p>Con el dedo, una vez. El horario se repite solo hasta que lo cambien.</p></div><img src="../img/c-horas.webp" alt="El horario de la semana, con trabajo, estudio y deporte pintados en sus días" width="780" height="1688" loading="lazy"></div>
+    <div class="hoja" style="--i:3;--a:#25c8ff;--t:#00222f"><div><h3>Y salen los huecos</h3><p>Día a día, durante las dos próximas semanas.</p></div><img src="../img/c-huecos.webp" alt="El grupo Cenas del barrio con los ratos en que pueden todos" width="780" height="1688" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="p fin" id="empezar">
+  <h2 class="e"><span>Quedamos</span><span>el sábado</span></h2>
+  <div class="e" style="--n:1"><a class="toca" href="https://now.wolvem.dev">Crear mi grupo</a><p>Te haces la cuenta con tu correo, abres Quedar con amigos y mandas el enlace.</p></div>
+</section>
+</main>
+<footer><span>Los grupos y los nombres son de ejemplo.</span><a href="../">Ver Now entera</a><a href="https://now.wolvem.dev">now.wolvem.dev</a></footer>
+<script>
+{
+const D = (() => {
+// Fechas, repeticiones, horario y el lector de frases. Sin tocar la página: se prueba con node.
+// Las palabras de las temáticas están también en el servidor (Avisos/Agenda.cs, «Tematicas»): si cambias unas, cambia las otras.
+const TIPOS = {
+  trabajo: { n: 'Trabajo', c: ['#3d6bff', '#ffffff', '#ffd84a'], k: /\b(reunion|trabajo|curro|oficina|cliente|entrega|informe|turno|entrevista|demo)\b/ },
+  deporte: { n: 'Deporte', c: ['#ff5b2e', '#1c0600', '#ffe36a'], k: /\b(gimnasio|gym|correr|padel|futbol|entreno|entrenar|natacion|bici|yoga|partido|escalada)\b/ },
+  quedada: { n: 'Quedadas', c: ['#ffc21a', '#221400', '#ff4a36'], k: /\b(cena|cenar|comida|comer|cafe|canas|quedar|quedada|copas|vermut|barbacoa|fiesta)\b/ },
+  cumple: { n: 'Cumples', c: ['#ff6bb3', '#2c0016', '#fff04a'], k: /\b(cumple|cumpleanos|aniversario|regalo)\b/ },
+  viaje: { n: 'Viajes', c: ['#25c8ff', '#00222f', '#ffe25a'], k: /\b(viaje|vuelo|avion|tren|hotel|escapada|aeropuerto|playa|maleta)\b/ },
+  salud: { n: 'Salud', c: ['#1fd39a', '#00261b', '#ff4f5e'], k: /\b(medico|dentista|fisio|analisis|cita|farmacia|oculista|revision medica)\b/ },
+  cine: { n: 'Cine y ocio', c: ['#dd1f38', '#ffffff', '#ffcb2e'], k: /\b(cine|pelicula|peli|concierto|teatro|serie|museo|exposicion|juego)\b/ },
+  estudio: { n: 'Estudio', c: ['#b5f02c', '#162000', '#ff5fae'], k: /\b(estudiar|examen|clase|curso|ingles|repasar|leer|deberes|academia)\b/ },
+  coche: { n: 'Coche', c: ['#eceef2', '#14161a', '#ff5b2e'], k: /\b(coche|itv|taller|gasolina|ruedas|aceite|seguro del coche|lavado)\b/ },
+  casa: { n: 'Casa', c: ['#b79bff', '#170735', '#ffc93c'], k: /\b(casa|limpiar|limpieza|compra|lavadora|paquete|mudanza|plantas|fontanero|luz|basura)\b/ },
+  // no se elige: la llevan las fechas de recuerdo (un fallecimiento), que no pueden ir con tarta y globos
+  recuerdo: { n: 'Recuerdos', c: ['#5a5f94', '#ffffff', '#ffd98a'], k: /(?!)/, aparte: true },
+};
+const LISTA = Object.keys(TIPOS).filter(t => !TIPOS[t].aparte);
+const REP = { '': 'No se repite', dia: 'Cada día', lab: 'De lunes a viernes', semana: 'Cada semana', dos: 'Cada dos semanas', mes: 'Cada mes', anio: 'Cada año' };
+const TODO = 1440; // minutos de «todo el día»
+
+const DIAS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const dos = n => String(n).padStart(2, '0');
+const iso = d => `${d.getFullYear()}-${dos(d.getMonth() + 1)}-${dos(d.getDate())}`;
+const fecha = s => { const [a, m, d] = s.split('-').map(Number); return new Date(a, m - 1, d); };
+const esFecha = s => /^\d{4}-\d{2}-\d{2}$/.test(s ?? '') && iso(fecha(s)) === s;
+const suma = (s, n) => { const d = fecha(s); d.setDate(d.getDate() + n); return iso(d); };
+const dow = s => (fecha(s).getDay() + 6) % 7; // 0 = lunes
+const lunes = s => suma(s, -dow(s));
+const semana = s => Array.from({ length: 7 }, (_, i) => suma(lunes(s), i));
+const entre = (a, b) => Math.round((fecha(b) - fecha(a)) / 864e5); // redondeado: el día del cambio de hora no tiene 24 h
+const hoy = () => iso(new Date());
+const ahora = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
+const hora = m => `${Math.floor(m / 60) % 24}:${dos(Math.round(m) % 60)}`;
+const dura = m => m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m / 60} h`;
+const diaMes = s => fecha(s).getDate();
+const mes = s => MESES[fecha(s).getMonth()];
+const cuando = (s, h = hoy()) => {
+  const n = entre(h, s);
+  return n === 0 ? 'hoy' : n === 1 ? 'mañana' : n === -1 ? 'ayer' : n > 1 && n < 7 ? `el ${DIAS[dow(s)]}` : `${DIAS[dow(s)]} ${diaMes(s)} de ${mes(s)}${s.slice(0, 4) === h.slice(0, 4) || Math.abs(n) < 60 ? '' : ` de ${s.slice(0, 4)}`}`;
+};
+const rejilla = s => { // las semanas completas del mes
+  const d = fecha(s), p = iso(new Date(d.getFullYear(), d.getMonth(), 1)), u = iso(new Date(d.getFullYear(), d.getMonth() + 1, 0));
+  const r = []; for (let x = lunes(p); x <= u || dow(x); x = suma(x, 1)) r.push(x); return r;
+};
+
+// ── Repeticiones. LAS MISMAS reglas que en el servidor (Avisos/Agenda.cs, «Cae»), con los mismos casos: tests/repeticiones.json
+const ultimo = s => { const [a, m] = s.split('-').map(Number); return new Date(a, m, 0).getDate(); };
+/** ¿Ese plan cae ese día? `salta` son los días quitados de una serie, `hasta` su último día y `fin` el de un plan de varios días. */
+function cae(e, s) {
+  if (e.salta?.includes(s)) return false;
+  if (!e.rep) return e.fin > e.d ? s >= e.d && s <= e.fin : s === e.d;
+  if (s < e.d || (e.hasta && s > e.hasta)) return false;
+  switch (e.rep) {
+    case 'dia': return true;
+    case 'lab': return dow(s) < 5;
+    case 'semana': return dow(s) === dow(e.d);
+    case 'dos': return entre(e.d, s) % 14 === 0;
+    // el 31 de cada mes, en los meses cortos, es el último día (y el 29 de febrero, el 28)
+    case 'mes': return +s.slice(8) === Math.min(+e.d.slice(8), ultimo(s));
+    case 'anio': return s.slice(5, 7) === e.d.slice(5, 7) && +s.slice(8) === Math.min(+e.d.slice(8), ultimo(s));
+    default: return false;
+  }
+}
+/** La primera vez que cae después de un día (para una tarea que se repite). null si no vuelve. */
+function siguiente(e, tras) { for (let i = 1, s = suma(tras, 1); i <= 1470; i++, s = suma(s, 1)) if (cae(e, s)) return s; return null; }
+
+// Cambiar o quitar una vez de una serie. Devuelven los registros que hay que guardar: [{ id, datos }], con datos null para borrar
+const sinId = ({ id, dia, fijo, ...o }) => o;
+function cambiaSerie(e, dia, c, cual, nuevo) {
+  const { id } = e, o = sinId(e), salto = entre(dia, c.d ?? dia), quitados = o.salta ?? [];
+  if (!o.rep) return [{ id, datos: { ...o, ...c } }];
+  if (cual === 'desde' && dia <= e.d) cual = 'todos';
+  if (cual === 'uno') return [{ id, datos: { ...o, salta: [...quitados, dia].sort() } }, { id: nuevo, datos: { ...o, ...c, d: c.d ?? dia, rep: '', hasta: '', salta: [] } }];
+  if (cual === 'desde') return [{ id, datos: { ...o, hasta: suma(dia, -1) } }, { id: nuevo, datos: { ...o, ...c, d: c.d ?? dia, salta: quitados.filter(s => s > dia).map(s => suma(s, salto)) } }];
+  const n = { ...o, ...c };
+  return [{ id, datos: { ...n, d: n.rep ? suma(e.d, salto) : c.d ?? dia, salta: n.rep === o.rep ? quitados.map(s => suma(s, salto)) : [] } }]; // si deja de repetirse, se queda en el día que mirabas
+}
+function quitaSerie(e, dia, cual) {
+  const { id } = e, o = sinId(e);
+  if (!o.rep || cual === 'todos' || (cual === 'desde' && dia <= e.d)) return [{ id, datos: null }];
+  return [{ id, datos: cual === 'uno' ? { ...o, salta: [...(o.salta ?? []), dia].sort() } : { ...o, hasta: suma(dia, -1) } }];
+}
+/** Pasarlo a otro día: de una serie se mueve solo esa vez; uno de varios días se mueve entero. */
+const mueveA = (e, dia, a, nuevo) => e.rep ? cambiaSerie(e, dia, { d: a }, 'uno', nuevo) : [{ id: e.id, datos: { ...sinId(e), d: suma(e.d, entre(dia, a)), ...(e.fin ? { fin: suma(e.fin, entre(dia, a)) } : {}) } }];
+
+// ── Cumpleaños, aniversarios y demás fechas de cada año. Son planes de todo el día que se repiten cada año y llevan `clase`; su día es el
+// de verdad (con el año en que nació o en que empezó), y de ahí salen los años. `sinAnio`: no se sabe, y el año guardado no significa nada
+const CLASES = { cumple: 'Cumpleaños', aniversario: 'Aniversario', recuerdo: 'Recuerdo', fecha: 'Otra fecha' };
+const SIN_ANIO = 1904; // bisiesto: así cabe el 29 de febrero
+/** Cuántos años se cumplen ese día; null si no se sabe o no toca. */
+const anios = (e, s) => { const n = e.clase && !e.sinAnio ? +s.slice(0, 4) - +e.d.slice(0, 4) : 0; return n > 0 && n < 200 ? n : null; };
+/** «Cumple 26», «19 años», «Hace 8 años»… lo que se lee debajo del nombre. */
+function queCumple(e, s) {
+  const n = anios(e, s), a = n === 1 ? '1 año' : `${n} años`;
+  if (e.clase === 'cumple') return n ? `${/\sy\s/.test(e.t) ? 'Cumplen' : 'Cumple'} ${n}` : 'Cumpleaños';
+  if (e.clase === 'aniversario') return n ? a : 'Aniversario';
+  if (e.clase === 'recuerdo') return n ? `Hace ${a}` : 'Recuerdo';
+  return n ? a : 'Cada año';
+}
+/** La próxima vez, contando hoy. */
+const proxima = (e, h = hoy()) => siguiente(e, suma(h > e.d ? h : e.d, -1));
+
+// ── Festivos y vacaciones: `{ id, clase, t, d, fin, tipos }`. Esos días no sale el horario fijo de esas temáticas (sin ninguna, no sale nada fijo)
+const PAUSAS = { festivo: 'Festivo', vacaciones: 'Vacaciones' };
+const pausaDe = p => (esFecha(p?.d) ? { id: String(p.id ?? p.d), clase: PAUSAS[p.clase] ? p.clase : 'festivo', t: typeof p.t === 'string' ? p.t.slice(0, 60) : '', d: p.d, fin: esFecha(p.fin) && p.fin > p.d ? p.fin : p.d, tipos: Array.isArray(p.tipos) ? p.tipos.filter(t => TIPOS[t]) : [] } : null);
+const enPausa = (pausas, s) => pausas.filter(p => s >= p.d && s <= p.fin);
+const paraEse = (pausas, s, t) => pausas.some(p => s >= p.d && s <= p.fin && (!p.tipos.length || p.tipos.includes(t)));
+/** El domingo de Pascua (algoritmo de Butcher): de él sale el Viernes Santo. */
+function pascua(a) {
+  const b = a % 19, c = Math.floor(a / 100), d = a % 100, f = Math.floor((c + 8) / 25), g = (19 * b + c - Math.floor(c / 4) - Math.floor((c - f + 1) / 3) + 15) % 30, i = (32 + 2 * (c % 4) + 2 * Math.floor(d / 4) - g - (d % 4)) % 7, m = Math.floor((b + 11 * g + 22 * i) / 451), n = g + i - 7 * m + 114;
+  return `${a}-${dos(Math.floor(n / 31))}-${dos((n % 31) + 1)}`;
+}
+/** Los de toda España. Los de tu comunidad y tu pueblo se añaden a mano: cada año los cambia cada sitio. */
+const nacionales = a => [['01-01', 'Año Nuevo'], ['01-06', 'Reyes'], [suma(pascua(a), -2).slice(5), 'Viernes Santo'], ['05-01', 'Día del Trabajo'], ['08-15', 'La Asunción'], ['10-12', 'Fiesta Nacional'], ['11-01', 'Todos los Santos'], ['12-06', 'La Constitución'], ['12-08', 'La Inmaculada'], ['12-25', 'Navidad']].map(([d, t]) => ({ d: `${a}-${d}`, t }));
+
+// ── El horario fijo de la semana: siete días de medias horas, de 6:00 a 24:00
+const H0 = 360, CELDAS = 36;
+const horarioVacio = () => Array.from({ length: 7 }, () => Array(CELDAS).fill(''));
+/** Lo guardado, comprobado: siete filas de 36 con temáticas que existan. */
+const horarioDe = c => horarioVacio().map((f, d) => f.map((_, i) => (TIPOS[c?.[d]?.[i]] ? c[d][i] : '')));
+/** Trozos seguidos del horario de un día de la semana (0 = lunes). `nombres` cambia cómo se llama cada temática. */
+function tramos(horario, d, nombres = {}) {
+  const r = [];
+  horario[d].forEach((t, i) => { const u = r.at(-1); if (!t) return; if (u && u.tipo === t && u.h + u.dur === H0 + i * 30) u.dur += 30; else r.push({ id: `f${d}-${i}`, fijo: true, tipo: t, t: nombres[t] || TIPOS[t].n, h: H0 + i * 30, dur: 30, lugar: '', con: '', nota: '' }); });
+  return r;
+}
+/** El horario como una lista de cosas: lo que va a la misma hora varios días es una sola, con sus días. */
+function bloques(horario) {
+  const m = new Map();
+  for (let d = 0; d < 7; d++) for (const { tipo, h, dur } of tramos(horario, d)) { const k = `${tipo}|${h}|${dur}`; if (m.has(k)) m.get(k).dias.push(d); else m.set(k, { k, tipo, h, dur, dias: [d] }); }
+  return [...m.values()].sort((a, b) => LISTA.indexOf(a.tipo) - LISTA.indexOf(b.tipo) || a.h - b.h || a.dias[0] - b.dias[0]);
+}
+/** Pone un bloque en el horario; con `quita`, sacando antes el que había (cambiarlo de hora o de días). */
+function ponBloque(horario, b, quita) {
+  const n = horario.map(f => [...f]), pinta = (x, t) => { for (const d of x.dias) for (let i = (x.h - H0) / 30; i < (x.h + x.dur - H0) / 30; i++) if (i >= 0 && i < CELDAS) n[d][i] = t; };
+  if (quita) pinta(quita, ''); if (b) pinta(b, b.tipo); return n;
+}
+/** [0,1,2,3,4] → «De lunes a viernes»; [0,2,4] → «Lunes, miércoles y viernes». */
+function queDias(l) {
+  const k = [...l].sort().join(''); if (k === '0123456') return 'Todos los días'; if (k === '56') return 'Fines de semana';
+  const n = [...l].sort(), s = n.length > 2 && n.at(-1) - n[0] === n.length - 1 ? `de ${DIAS[n[0]]} a ${DIAS[n.at(-1)]}` : n.map(d => DIAS[d]).join(', ').replace(/, ([^,]*)$/, ' y $1');
+  return s && s[0].toUpperCase() + s.slice(1);
+}
+const horasSemana = horario => LISTA.map(t => ({ t, h: horario.flat().filter(x => x === t).length / 2 })).filter(x => x.h).sort((a, b) => b.h - a.h);
+
+// ── «Cine con Laura el viernes a las 21:30, 2 horas» → título, temática, día, hora y duración
+const LLANO = { á: 'a', é: 'e', í: 'i', ó: 'o', ú: 'u', ü: 'u', ñ: 'n' };
+const llano = s => s.toLowerCase().replace(/[áéíóúüñ]/g, c => LLANO[c]); // misma longitud, para poder cortar el original
+const M = MESES.join('|'), SEM = 'lunes|martes|miercoles|jueves|viernes|sabado|domingo';
+function entiende(texto, base = hoy()) {
+  let s = llano(texto), o = texto; const r = {};
+  if (s.length !== o.length) s = o.toLowerCase().length === o.length ? o.toLowerCase() : o; // una letra rara que cambia de largo: sin quitar acentos
+  const quita = re => { const m = re.exec(s); if (!m) return null; const hueco = ' '.repeat(m[0].length); s = s.slice(0, m.index) + hueco + s.slice(m.index + m[0].length); o = o.slice(0, m.index) + hueco + o.slice(m.index + m[0].length); return m; };
+  r.tipo = LISTA.find(t => t !== 'casa' && TIPOS[t].k.test(s)) || (TIPOS.casa.k.test(s) ? 'casa' : null);
+  let m, parte = null;
+  const diaDe = (d, mm) => { const b = fecha(base), x = new Date(b.getFullYear(), mm, +d); if (x.getMonth() !== mm) return null; if (iso(x) < base) x.setFullYear(x.getFullYear() + 1); return iso(x); };
+  // cada cuánto
+  if (quita(/\b(?:de lunes a viernes|entre semana)\b/)) { r.rep = 'lab'; r.d = dow(base) < 5 ? base : suma(lunes(base), 7); }
+  else if (quita(/\b(?:todos los dias|cada dia|a diario)\b/)) r.rep = 'dia';
+  else if (quita(/\bcada (?:dos|2) semanas\b/)) r.rep = 'dos';
+  else if (quita(/\b(?:cada semana|todas las semanas)\b/)) r.rep = 'semana';
+  else if (quita(/\b(?:cada mes|todos los meses)\b/)) r.rep = 'mes';
+  else if (quita(/\b(?:cada ano|todos los anos)\b/)) r.rep = 'anio';
+  else if ((m = quita(new RegExp(`\\b(?:cada|todos los) (${SEM})s?\\b`)))) { r.rep = 'semana'; r.d = suma(base, (SEM.split('|').indexOf(m[1]) - dow(base) + 7) % 7); }
+  // cuánto dura
+  if (quita(/\btodo el dia\b/)) r.dur = TODO;
+  else if ((m = quita(/\b(?:durante )?(\d+(?:[.,]5)?) ?(?:horas?|h)\b(?: y media)?/)) && +m[1].replace(',', '.') <= 12) r.dur = Math.round(+m[1].replace(',', '.') * 60) + (/y media/.test(m[0]) ? 30 : 0);
+  else if ((m = quita(/\b(?:durante )?(\d+) ?(?:minutos|min)\b/)) && +m[1] > 0 && +m[1] < TODO) r.dur = +m[1];
+  // a qué hora
+  const reloj = (h, min, p) => { h = +h; min = +min || 0; if ((p === 'tarde' || p === 'noche' || (!p && h > 0 && h < 8)) && h < 12) h += 12; return h < 24 && min < 60 ? h * 60 + min : null; };
+  if ((m = quita(/\bde (\d{1,2})(?:[:.](\d{2}))? a (\d{1,2})(?:[:.](\d{2}))?(?: ?de la (manana|tarde|noche))?\b/))) {
+    const a = m[2] ? +m[1] * 60 + +m[2] : reloj(m[1], 0, m[5]); let b = m[4] ? +m[3] * 60 + +m[4] : reloj(m[3], 0, m[5]);
+    if (a !== null && b !== null && a < TODO) { if (b <= a) { const x = +m[3] * 60 + (+m[4] || 0); b = x < 720 && x + 720 > a ? x + 720 : x + TODO; } r.h = a; if (b - a < TODO) r.dur = b - a; }
+  } else if ((m = quita(/\ba las? (\d{1,2})(?:[:.](\d{2})| y (media|cuarto))?(?: ?de la (manana|tarde|noche))?\b/) || quita(/\b(\d{1,2}):(\d{2})\b()()/))) {
+    const h = m[2] && !m[4] ? (+m[1] < 24 && +m[2] < 60 ? +m[1] * 60 + +m[2] : null) : reloj(m[1], m[2] ?? (m[3] === 'media' ? 30 : m[3] ? 15 : 0), m[4]);
+    if (h !== null) r.h = h;
+  }
+  if ((m = quita(/\besta (manana|tarde|noche)\b/))) { parte = m[1]; r.d = base; } else if ((m = quita(/\b(?:por|de) la (manana|tarde|noche)\b/))) parte = m[1]; else if (quita(/\ba mediodia\b/)) r.h ??= 720;
+  if (parte) r.h ??= { manana: 600, tarde: 1080, noche: 1260 }[parte];
+  // qué día
+  if ((m = quita(new RegExp(`\\bdel (\\d{1,2})(?: de (${M}))? al (\\d{1,2})(?: de (${M}))?\\b`)))) {
+    const b = fecha(base), ma = m[2] ?? m[4], ia = ma ? MESES.indexOf(ma) : b.getMonth(), x = diaDe(m[1], ia);
+    if (x) { r.d = x; const f = fecha(x), z = new Date(f.getFullYear(), m[4] ? MESES.indexOf(m[4]) : f.getMonth(), +m[3]); if (z < f) z.setMonth(z.getMonth() + 1); if (iso(z) > x && entre(x, iso(z)) < 366) { r.fin = iso(z); r.dur = TODO; } }
+  } else if (quita(/\bpasado manana\b/)) r.d = suma(base, 2);
+  else if (quita(/\bmanana\b/)) r.d = suma(base, 1);
+  else if (quita(/\bhoy\b/)) r.d = base;
+  else if ((m = quita(new RegExp(`\\b(?:el )?(\\d{1,2}) de (${M})\\b`)) || quita(/\b(?:el )?(\d{1,2})\/(\d{1,2})\b/))) { const x = diaDe(m[1], isNaN(m[2]) ? MESES.indexOf(m[2]) : +m[2] - 1); if (x) r.d = x; }
+  else if ((m = quita(new RegExp(`\\b(?:el |este )?(?:proximo )?(${SEM})\\b`)))) r.d = suma(base, (SEM.split('|').indexOf(m[1]) - dow(base) + 7) % 7 || 7);
+  const t = o.replace(/\s+/g, ' ').replace(/ ,/g, ',').replace(/[\s,]+$/, '').replace(/^[\s,]+/, '');
+  r.t = t ? t[0].toUpperCase() + t.slice(1) : '';
+  return r;
+}
+
+return { TIPOS, REP, DIAS, TODO, entiende, hoy, suma, hora, diaMes, mes, dow };
+})();
+const { escena } = (() => {
+// Iconos de línea y una escena ilustrada con movimiento para cada temática. Los colores salen de --a (fondo), --t (tinta) y --d (acento).
+const I = {
+  trabajo: 'M3 8h18v11H3zM8 8V5h8v3M3 13h18M12 12v2', deporte: 'M7 12h10M4 9v6M7 7v10M17 7v10M20 9v6', quedada: 'M5 4h6l-1 7a2 2 0 0 1-4 0zM8 13v6M5.500 19h5M13.500 6h6l-1 7a2 2 0 0 1-4 0zM16.500 15v4M14 19h5',
+  cumple: 'M4 20h16v-7H4zM4 16c2 2 3-1 5.300 0s3 1 5.300 0 3.400 1 5.400 0M12 13V9M12 6.500c1.500-1.500 0-3 0-3s-1.500 1.500 0 3', viaje: 'M3 13l18-8-5 15-4-6zM12 14l9-9', salud: 'M12 20S4 15 4 9.500A4 4 0 0 1 12 8a4 4 0 0 1 8 1.500C20 15 12 20 12 20zM8 12h2l1.500-2.500L13 14l1-2h2',
+  cine: 'M4 10h16v9H4zM4 10l1-4 15-2 .500 3L4 10M9 5.300l2 3M14 4.700l2 3', estudio: 'M12 6c-2-1.500-5-2-9-2v14c4 0 7 .500 9 2 2-1.500 5-2 9-2V4c-4 0-7 .500-9 2zM12 6v14', coche: 'M4 16v-4l2-5h12l2 5v4zM4 12h16M7 16v2M17 16v2M7.500 14h.01M16.500 14h.01', casa: 'M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6',
+  recuerdo: 'M9 10h6v10H9zM7 20h10M12 10V8M12 2.500c2 2 2 5.500 0 5.500s-2-3.500 0-5.500', hoy: 'M12 3v3M12 18v3M3 12h3M18 12h3M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', calendario: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', tareas: 'M4 7l2 2 3-4M4 16l2 2 3-4M13 7h7M13 16h7', horario: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',
+  sol: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400', luna: 'M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z',
+  mas: 'M12 5v14M5 12h14', camara: 'M4 8h4l1.500-3h5L16 8h4v11H4zM12 10a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z', papel: 'M4 6h16v4H4zM5.500 10v9h13v-9M10 13.500h4', izq: 'M15 5l-7 7 7 7', der: 'M9 5l7 7-7 7', ok: 'M5 12l5 5L19 7', x: 'M6 6l12 12M18 6L6 18', lapiz: 'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3', papelera: 'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13', sitio: 'M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4', gente: 'M9 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM3 20c0-4 2-6 6-6s6 2 6 6M16 5.500a3 3 0 0 1 0 5M18 14.500c2 .800 3 2.500 3 5.500', campana: 'M6 17V10a6 6 0 0 1 12 0v7l1 1H5zM10 21h4', nota: 'M5 4h14v12l-4 4H5zM15 20v-4h4M8 9h8M8 13h4', repite: 'M5 11a7 7 0 0 1 12-4l2 2M19 5v4h-4M19 13a7 7 0 0 1-12 4l-2-2M5 19v-4h4', ajustes: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM9 14.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z', movil: 'M7 3h10v18H7zM11 18h2', lupa: 'M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500L20 20',
+};
+const trazo = n => I[n];
+const ico = (n, s = 22) => `<svg class="ico" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${I[n]}"/></svg>`;
+
+// T = tinta, D = acento, O = tono oscuro del fondo, C = claro del fondo
+const T = 'fill="var(--t)"', D = 'fill="var(--d)"', O = 'fill="var(--o)"', C = 'fill="var(--c)"';
+const linea = (c, w = 6) => `fill="none" stroke="var(--${c})" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
+const E = {
+  trabajo: `<rect x="22" y="138" width="156" height="12" rx="4" ${O}/><rect x="44" y="48" width="112" height="76" rx="8" ${T}/><rect x="52" y="56" width="96" height="60" rx="3" ${O}/>
+    <g class="s-barras"><rect x="62" y="88" width="14" height="22" ${D}/><rect x="82" y="74" width="14" height="36" ${C}/><rect x="102" y="82" width="14" height="28" ${D}/><rect x="122" y="64" width="14" height="46" ${C}/></g>
+    <path d="M36 138l8-14h112l8 14z" ${C}/><g transform="translate(160 112)"><path d="M0 0h20v20a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6z" ${D}/><path d="M20 6h5v9h-5" ${linea('d', 4)}/><path class="s-humo" d="M6-6q5-6 0-12M14-6q5-6 0-12" ${linea('c', 3)}/></g>`,
+  deporte: `<ellipse cx="100" cy="172" rx="70" ry="8" ${O}/><g class="s-pesa"><rect x="18" y="84" width="164" height="10" rx="5" ${C}/><rect x="34" y="52" width="16" height="74" rx="6" ${T}/><rect x="54" y="64" width="11" height="50" rx="5" ${D}/><rect x="150" y="52" width="16" height="74" rx="6" ${T}/><rect x="135" y="64" width="11" height="50" rx="5" ${D}/>
+    <path d="M78 89v34M122 89v34" ${linea('o', 14)}/></g><circle cx="100" cy="116" r="17" ${T}/><path d="M78 170v-30q22-12 44 0v30z" ${D}/><path d="M80 142l-4-18M120 142l4-18" ${linea('t', 11)}/>`,
+  quedada: `<g class="s-copa1"><path d="M40 50h46l-6 48a17 17 0 0 1-34 0z" ${C}/><path d="M43 70h40l-4 28a16 16 0 0 1-32 0z" ${D}/><path d="M63 114v44M44 160h38" ${linea('t', 7)}/><circle cx="58" cy="84" r="3" ${C}/><circle cx="68" cy="94" r="3" ${C}/></g>
+    <g class="s-copa2"><path d="M114 50h46l-6 48a17 17 0 0 1-34 0z" ${C}/><path d="M117 66h40l-4 32a16 16 0 0 1-32 0z" ${O}/><path d="M137 114v44M118 160h38" ${linea('t', 7)}/></g><path class="s-chispa" d="M100 40V20M84 46L72 30M116 46l12-16" ${linea('t', 6)}/>`,
+  cumple: `<ellipse cx="100" cy="166" rx="78" ry="9" ${O}/><rect x="36" y="110" width="128" height="54" rx="8" ${C}/><path d="M36 122v-6a8 8 0 0 1 8-8h112a8 8 0 0 1 8 8v6c-10 16-20 16-32 0-10 16-22 16-32 0-10 16-22 16-32 0-12 16-22 16-32 0z" ${D}/><rect x="58" y="78" width="84" height="32" rx="6" ${T}/>
+    <g ${O}><rect x="74" y="54" width="8" height="24"/><rect x="96" y="50" width="8" height="28"/><rect x="118" y="54" width="8" height="24"/></g><g class="s-llama" ${D}><path d="M78 50q-9-10 0-20 9 10 0 20"/><path d="M100 46q-9-10 0-20 9 10 0 20"/><path d="M122 50q-9-10 0-20 9 10 0 20"/></g>
+    <g class="s-papel"><rect x="24" y="30" width="9" height="9" ${D}/><rect x="164" y="24" width="9" height="9" ${C}/><circle cx="44" cy="66" r="5" ${T}/><circle cx="160" cy="70" r="5" ${D}/><rect x="146" y="44" width="8" height="8" ${T}/></g>`,
+  viaje: `<circle cx="138" cy="72" r="34" ${D}/><path d="M0 178l52-66 34 38 34-50 80 78z" ${O}/><path d="M52 112l15 17-9 6-8-8-9 9-5-4z M120 100l20 20-10 8-9-9-10 10-6-7z" ${C}/><path d="M0 178h200v22H0z" ${T}/>
+    <g class="s-nube" ${C}><path d="M20 70a12 12 0 0 1 22-6 10 10 0 0 1 14 14H22a8 8 0 0 1-2-8z"/></g><g class="s-avion"><path d="M-46 0H0" stroke="var(--c)" stroke-width="4" stroke-dasharray="7 8"/><path d="M0-5h34q14 1 16 6-2 5-16 6H0l-9-15h7zM16 2l-14 22h9L32 2zM16-4L8-18h6l14 14z" ${T}/></g>`,
+  salud: `<path class="s-late" d="M100 168S30 126 30 78a36 36 0 0 1 70-12 36 36 0 0 1 70 12c0 48-70 90-70 90z" ${T}/><path class="s-pulso" pathLength="1" d="M22 104h42l12-28 18 54 14-38 8 12h62" ${linea('d', 8)}/><g ${C}><rect x="150" y="26" width="10" height="34" rx="3"/><rect x="138" y="38" width="34" height="10" rx="3"/></g>`,
+  cine: `<path class="s-haz" d="M58 92L200 40v110L58 108z" ${D} opacity=".9"/><rect x="18" y="80" width="66" height="50" rx="8" ${T}/><rect x="82" y="90" width="14" height="20" rx="3" ${C}/><g class="s-bobina"><circle cx="34" cy="58" r="21" ${C}/><circle cx="34" cy="48" r="5" ${O}/><circle cx="25" cy="63" r="5" ${O}/><circle cx="43" cy="63" r="5" ${O}/></g>
+    <g class="s-bobina" ><circle cx="72" cy="64" r="16" ${C}/><circle cx="72" cy="56" r="4" ${O}/><circle cx="65" cy="68" r="4" ${O}/><circle cx="79" cy="68" r="4" ${O}/></g><path d="M50 130l-18 46M52 130l18 46M51 130v40" ${linea('t', 7)}/>`,
+  estudio: `<ellipse cx="100" cy="164" rx="76" ry="8" ${O}/><path d="M100 66C80 52 50 50 22 54v96c28-4 58-2 78 12z" ${T}/><path d="M100 66c20-14 50-16 78-12v96c-28-4-58-2-78 12z" ${C}/><path d="M36 76q26-3 50 6M36 94q26-3 50 6M36 112q26-3 50 6" ${linea('a', 5)}/><path d="M114 100q24-9 50-6M114 118q24-9 50-6" ${linea('o', 5)}/>
+    <path class="s-hoja" d="M100 66c14-12 34-16 56-16v94c-22 0-42 6-56 18z" ${D}/><g class="s-lapiz"><path d="M136 54l22-38 12 7-22 38-14 7z" ${T}/><path d="M136 54l-2 14 14-7z" ${C}/></g>`,
+  coche: `<path d="M0 150h200v50H0z" ${O}/><path class="s-raya" d="M-60 176H260" stroke="var(--c)" stroke-width="6" stroke-dasharray="28 22"/><path d="M150 40a20 20 0 1 1 .1 0" ${D}/><g class="s-coche"><path d="M20 140v-26q0-10 12-12l22-4 20-26q4-6 14-6h40q10 0 16 7l20 25 14 5q8 3 8 12v25z" ${T}/><path d="M64 98l16-21q3-4 8-4h14v25zM110 73h18q6 0 9 4l16 21h-43z" ${C}/><rect x="172" y="112" width="14" height="9" rx="3" ${D}/>
+    <g class="s-rueda" style="transform-origin:58px 142px"><circle cx="58" cy="142" r="18" ${O}/><circle cx="58" cy="142" r="9" ${C}/><path d="M58 126v32M42 142h32" ${linea('t', 3)}/></g><g class="s-rueda" style="transform-origin:148px 142px"><circle cx="148" cy="142" r="18" ${O}/><circle cx="148" cy="142" r="9" ${C}/><path d="M148 126v32M132 142h32" ${linea('t', 3)}/></g></g>`,
+  recuerdo: `<ellipse cx="100" cy="170" rx="66" ry="8" ${O}/><circle class="s-luz-v" cx="100" cy="58" r="46" ${D} opacity=".22"/><path d="M78 92q6-7 22-7t22 7v74H78z" ${T}/><path d="M78 92q6 9 12 4t10 6 11-5 11-5v-3q-6-4-22-4t-22 4z" ${C}/><path d="M100 86V72" ${linea('o', 4)}/><g class="s-llama" ${D}><path d="M100 76q-15-15 0-40 15 25 0 40"/></g><path d="M62 166h76v8H62z" ${C}/>
+    <path d="M150 168q-2-34 14-48M156 142q-16 0-18-14 16 0 18 14zM160 128q14 0 18-14-16 0-18 14z" ${linea('c', 4)}/>`,
+  casa: `<path d="M0 164h200v36H0z" ${O}/><path d="M128 40h18v34h-18z" ${O}/><g class="s-humo" ${C}><circle cx="138" cy="30" r="8"/><circle cx="148" cy="16" r="6"/></g><path d="M44 92h112v72H44z" ${T}/><path d="M28 96l72-62 72 62z" ${D}/><rect x="88" y="120" width="26" height="44" ${O}/><rect class="s-luz" x="56" y="106" width="22" height="22" ${C}/><rect class="s-luz2" x="124" y="106" width="22" height="22" ${C}/><circle cx="107" cy="143" r="2.500" ${C}/>
+    <path d="M176 164v-26" ${linea('t', 6)}/><circle cx="176" cy="124" r="18" ${C}/>`,
+};
+const escena = t => `<svg class="escena" viewBox="0 0 200 200" aria-hidden="true">${E[t]}</svg>`;
+
+return { escena };
+})();
+const { ponFondos } = (() => {
+// Las cositas del fondo de cada ficha: un papel pintado con objetos de su temática, en dos tonos del propio color y siempre moviéndose despacio
+const f = c => `fill="${c}"`, l = (c, w = 4) => `fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
+// Cinco objetos por baldosa de 160; cada uno cabe en un círculo de radio 24 para que la repetición no se note
+const SITIOS = [[34, 34, -12], [112, 28, 14], [77, 84, 6], [30, 124, 18], [126, 122, -16]];
+const O = {
+  trabajo: (a, b) => [
+    `<path d="M-18-18h36v24l-12 12h-24z" ${f(a)}/><path d="M18 6H6v12z" ${f(b)}/><path d="M-11-9h22M-11 0h13" ${l(b, 3)}/>`,
+    `<rect x="-21" y="-14" width="42" height="28" rx="4" ${f(a)}/><path d="M-16-9L0 4l16-13" ${l(b, 3)}/>`,
+    `<path d="M-19 18V4h9v14zM-5 18V-8h9v26zM9 18v-36h9v36z" ${f(b)}/>`,
+    `<path d="M-6 9v-19a7 7 0 0 1 14 0v21a11 11 0 0 1-22 0v-17" ${l(a, 4)}/>`,
+    `<path d="M-13-17L17-3 4 2l-5 14z" ${f(a)}/>`],
+  deporte: (a, b) => [
+    `<circle r="19" ${f(b)}/><path d="M-14-12c8 7 8 17 0 24M14-12c-8 7-8 17 0 24" ${l(a, 3)}/>`,
+    `<path d="M-22-4h44v8h-44z" ${f(a)}/><rect x="-20" y="-13" width="9" height="26" rx="3" ${f(a)}/><rect x="11" y="-13" width="9" height="26" rx="3" ${f(a)}/>`,
+    `<circle cy="3" r="17" ${f(a)}/><path d="M-5-21h10v6h-10z" ${f(a)}/><path d="M0 3v-9M0 3l6 4" ${l(b, 3)}/>`,
+    `<path d="M-12-20h9L0-8l3-12h9L5 2h-10z" ${f(a)}/><circle cy="9" r="11" ${f(b)}/>`,
+    `<rect x="-9" y="-9" width="18" height="29" rx="5" ${f(b)}/><rect x="-5" y="-19" width="10" height="8" rx="2" ${f(a)}/><path d="M-9 2H9" ${l(a, 4)}/>`],
+  quedada: (a, b) => [
+    `<circle r="20" ${f(a)}/><circle r="16" ${f(b)}/><path d="M0-15v30M-13-7.500l26 15M-13 7.500l26-15" ${l(a, 3)}/>`,
+    `<path d="M-19-13h38v23H0L-10 19v-9h-9z" ${f(a)}/><g ${f(b)}><circle cx="-9" cy="-1" r="3"/><circle cy="-1" r="3"/><circle cx="9" cy="-1" r="3"/></g>`,
+    `<path d="M-17-12q17-9 34 0L0 21z" ${f(b)}/><path d="M-17-13q17-9 34 0" ${l(a, 6)}/><g ${f(a)}><circle cx="-5" cy="-2" r="3.500"/><circle cx="5" cy="1" r="3.500"/><circle cy="10" r="2.500"/></g>`,
+    `<path d="M-20 16L20-16" ${l(b, 3)}/><ellipse rx="12" ry="10" transform="rotate(-38)" ${f(a)}/><circle cx="6" cy="-5" r="3" ${f(b)}/>`,
+    `<path d="M-13-17h26l-3 34h-20z" ${f(a)}/><path d="M-10-3h20" ${l(b, 4)}/>`],
+  cumple: (a, b) => [
+    `<path d="M0 12q8 5 0 11" ${l(a, 2.500)}/><ellipse cy="-6" rx="14" ry="17" ${f(b)}/><path d="M-4 14h8l-4-6z" ${f(b)}/>`,
+    `<rect x="-16" y="-5" width="32" height="24" rx="2" ${f(a)}/><rect x="-20" y="-12" width="40" height="10" rx="2" ${f(a)}/><path d="M-3-12h6v31h-6z" ${f(b)}/><path d="M0-12c-14-14-18 0 0 0 18 0 14-14 0 0" ${l(a, 3)}/>`,
+    `<path d="M0-18l15 36h-30z" ${f(a)}/><path d="M-5-5L6-3M-9 6L11 9" ${l(b, 4)}/><circle cy="-19" r="4.500" ${f(b)}/>`,
+    `<path d="M-20 0q5-11 10 0t10 0 10 0 10 0" ${l(b, 4)}/>`,
+    `<path d="M0-18l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z" ${f(a)}/>`],
+  viaje: (a, b) => [
+    `<path d="M-20-3H8q9 0 11 4-2 4-11 4h-28l-6-10h5zM-4 3l-10 15h6L8 3zM-4-1l-6-10h5L7-1z" ${f(a)}/>`,
+    `<path d="M-13 10a9 9 0 0 1-1-18 12 12 0 0 1 22-3 10 10 0 0 1 9 21z" ${f(b)}/>`,
+    `<path d="M0 21s-14-12-14-23a14 14 0 0 1 28 0c0 11-14 23-14 23z" ${f(a)}/><circle cy="-2" r="5.500" ${f(b)}/>`,
+    `<rect x="-17" y="-9" width="34" height="27" rx="4" ${f(b)}/><path d="M-7-9v-7h14v7" ${l(b, 4)}/><path d="M-8-5v19M8-5v19" ${l(a, 3)}/>`,
+    `<path d="M-20-5q5-7 10 0t10 0 10 0 10 0M-20 6q5-7 10 0t10 0 10 0 10 0" ${l(a, 3.500)}/>`],
+  salud: (a, b) => [
+    `<path d="M-6-18H6v12h12V6H6v12H-6V6h-12V-6h12z" ${f(a)}/>`,
+    `<rect x="-21" y="-9" width="42" height="18" rx="9" ${f(a)}/><path d="M0-9h12a9 9 0 0 1 0 18H0z" ${f(b)}/>`,
+    `<path d="M0 17S-19 6-19-6A9.500 9.500 0 0 1 0-10 9.500 9.500 0 0 1 19-6C19 6 0 17 0 17z" ${f(b)}/>`,
+    `<path d="M-13-13q6-6 13-1 7-5 13 1c4 9-2 15-4 29q-5 4-6-8-3-6-6 0-1 12-6 8c-2-14-8-20-4-29z" ${f(a)}/>`,
+    `<path d="M0-19c10 13 13 18 13 24a13 13 0 0 1-26 0c0-6 3-11 13-24z" ${f(b)}/>`],
+  cine: (a, b) => [
+    `<path d="M0-19l5.500 13L19-5 8.500 4 12 18 0 10.500-12 18-8.500 4-19-5l13.500-1z" ${f(b)}/>`,
+    `<path d="M-21-12h42v7a5 5 0 0 0 0 10v7h-42V5a5 5 0 0 0 0-10z" ${f(a)}/><path d="M6-7V7" stroke-dasharray="1 6" ${l(b, 3)}/>`,
+    `<g ${f(b)}><circle cx="-8" cy="-9" r="7"/><circle cx="1" cy="-13" r="7"/><circle cx="9" cy="-8" r="7"/></g><path d="M-15-5h30l-5 25h-20z" ${f(a)}/>`,
+    `<path d="M-17-3h34v21h-34zM-18-8l32-9 2 7-32 9z" ${f(a)}/><path d="M-8-8l4-4M4-11l4-4M-10 5h20" ${l(b, 3)}/>`,
+    `<circle r="18" ${f(a)}/><g ${f(b)}><circle cy="-9" r="4.500"/><circle cx="-8" cy="5" r="4.500"/><circle cx="8" cy="5" r="4.500"/></g>`],
+  estudio: (a, b) => [
+    `<path d="M-21-6H9l12 6L9 6h-30z" ${f(a)}/><path d="M9-6l12 6L9 6z" ${f(b)}/>`,
+    `<path d="M0-9c-6-5-13-6-20-5v24c7-1 14 0 20 5 6-5 13-6 20-5v-24c-7-1-14 0-20 5z" ${f(b)}/><path d="M0-9v23" ${l(a, 3)}/>`,
+    `<path d="M-14 17L-1-17h3l13 34M-9 5h19" ${l(a, 5)}/>`,
+    `<path d="M-21-7h42V8h-42z" ${f(a)}/><path d="M-13-6v6M-5-6v4M3-6v6M11-6v4" ${l(b, 2.500)}/>`,
+    `<circle cy="-5" r="13" ${f(b)}/><path d="M-6 9H6v9H-6z" ${f(a)}/>`],
+  coche: (a, b) => [
+    `<circle r="19" ${f(a)}/><circle r="9" ${f(b)}/><path d="M0-8V8M-8 0H8" ${l(a, 3)}/>`,
+    `<path d="M-5-19H5l9 29h-28zM-20 10h40v7h-40z" ${f(b)}/><path d="M-8-3H8" ${l(a, 5)}/>`,
+    `<path d="M-21 9V-1l8-2 6-9H6l8 9 7 2V9z" ${f(a)}/><circle cx="-11" cy="10" r="5" ${f(b)}/><circle cx="11" cy="10" r="5" ${f(b)}/>`,
+    `<rect x="-9" y="-20" width="18" height="40" rx="6" ${f(a)}/><g ${f(b)}><circle cy="-11" r="4.500"/><circle r="4.500"/><circle cy="11" r="4.500"/></g>`,
+    `<path d="M-4 18V0h-9L0-17 13 0H4v18z" ${f(a)}/>`],
+  casa: (a, b) => [
+    `<path d="M-18 1L0-17 18 1v17h-36z" ${f(a)}/><path d="M-4 18V6h8v12z" ${f(b)}/>`,
+    `<path d="M0 5C-2-9-12-13-18-11c0 9 7 15 18 16zM0 5c2-16 10-21 18-19 0 10-6 18-18 19z" ${f(b)}/><path d="M-11 5h22l-3 15H-8z" ${f(a)}/>`,
+    `<path d="M-8-17H8L17 2h-34z" ${f(b)}/><path d="M0 2v16M-8 18H8" ${l(a, 4)}/>`,
+    `<circle cx="-11" r="8" ${l(a, 5)}/><path d="M-3 0h22v8M11 0v6" ${l(a, 5)}/>`,
+    `<path d="M-14-9H9V5a9 9 0 0 1-9 9h-5a9 9 0 0 1-9-9z" ${f(a)}/><path d="M9-5h5v9H9" ${l(a, 4)}/><path d="M-7-14v-4M1-14v-4" ${l(b, 3)}/>`],
+  recuerdo: (a, b) => [
+    `<path d="M-7-2H7v20H-7z" ${f(b)}/><path d="M0-20q8 8 0 15-8-7 0-15z" ${f(a)}/>`,
+    `<path d="M0-15L4-4 15 0 4 4 0 15-4 4-15 0-4-4z" ${f(b)}/>`,
+    `<path d="M0 18V-4" ${l(a, 3)}/><path d="M0-3c-12 0-14-9-13-14 9 0 13 5 13 14zM0 6c12 0 14-9 13-14-9 0-13 5-13 14z" ${f(a)}/>`,
+    `<circle r="5" ${f(a)}/>`,
+    `<path d="M0-10L3-3 10 0 3 3 0 10-3 3-10 0-3-3z" ${f(a)}/>`],
+  lista: (a, b) => [
+    `<path d="M-14 1l9 9L14-10" ${l(a, 6)}/>`, `<circle r="13" ${l(b, 5)}/>`, `<rect x="-15" y="-15" width="30" height="30" rx="8" ${l(a, 5)}/>`, `<path d="M-16 0h32" ${l(b, 6)}/>`, `<path d="M-14 1l9 9L14-10" ${l(b, 6)}/>`],
+};
+const dibujo = (t, a, b) => `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">${O[t](a, b).map((o, i) => { const [x, y, r] = SITIOS[i]; return `<g transform="translate(${x} ${y}) rotate(${r})">${o}</g>`; }).join('')}</svg>`;
+
+const num = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mezcla = (h, con, p) => `rgb(${num(h).map(v => Math.round(v + (con - v) * p)).join(' ')})`;
+const clara = h => { const [r, g, b] = num(h); return r * .3 + g * .59 + b * .11 > 150; };
+// Con letra blanca no se aclara casi nada, para que se siga leyendo
+const tonos = ([a, t]) => clara(t) ? [mezcla(a, 0, .17), mezcla(a, 255, .1)] : [mezcla(a, 0, .11), mezcla(a, 255, clara(a) ? .34 : .24)];
+
+// Las reglas .f-<temática>::before; el movimiento está en el CSS
+function ponFondos(colores) {
+  const url = (t, a, b) => `url("data:image/svg+xml,${encodeURIComponent(dibujo(t, a, b))}")`, st = document.createElement('style');
+  const regla = (t, u) => `.f-${t}::before{background-image:${u}}`;
+  st.textContent = Object.entries(colores).map(([t, c]) => regla(t, url(t, ...tonos(c)))).join('') + regla('lista', url('lista', 'rgb(255 255 255 / .07)', 'rgb(255 255 255 / .05)')) + `.dia .f-lista::before{background-image:${url('lista', 'rgb(20 22 26 / .06)', 'rgb(20 22 26 / .045)')}}`;
+  document.head.append(st);
+}
+
+return { ponFondos };
+})();
+const L = (() => {
+// Ratos libres y cómo se cruzan los de un grupo. Sin pantalla: solo cuentas, para poder probarlas.
+// «libres» son LAS MISMAS reglas que en el servidor (Quedar/Huecos.cs): las dos pasan tests/huecos.json.
+const { suma, dow } = D;
+const INI = 540, FIN = 1440, PASO = 30, TRAMOS = (FIN - INI) / PASO, NDIAS = 14, MINIMO = 30;
+
+/** Lo libre de un día dentro de tus horas: [[desde, hasta]…] en minutos. `ratos`: [[clave, hora, minutos]…]; lo que está en `sueltos` no te ocupa. */
+function libres(ratos, { de = INI, a = FIN, sueltos = [] } = {}) {
+  const r = []; let m = de;
+  for (const [, h, dur] of ratos.filter(x => !sueltos.includes(x[0])).sort((x, y) => x[1] - y[1])) { if (h - m >= MINIMO) r.push([m, Math.min(h, a)]); m = Math.max(m, h + dur); }
+  if (a - m >= MINIMO) r.push([m, a]);
+  return r.filter(x => x[1] - x[0] >= MINIMO);
+}
+/** Lo contrario de lo libre, entre las 9:00 y las 0:00. */
+function ocupado(l) {
+  const r = []; let m = INI;
+  for (const [a, b] of l) { if (a > m) r.push([m, Math.min(a, FIN)]); m = Math.max(m, b); }
+  if (m < FIN) r.push([m, FIN]); return r.filter(x => x[1] > x[0]);
+}
+/** Quién falta en cada media hora: ratos seguidos en que no falta nadie («todos»), falta siempre el mismo (su id), faltan varios («no») o ya han pasado.
+ *  `gente`: [{ id, l }] con lo libre de ese día. `ahora`: el minuto actual si es hoy; 0 si es otro día. */
+function cruza(gente, ahora = 0) {
+  const r = [];
+  for (let i = 0; i < TRAMOS; i++) {
+    const m = INI + i * PASO, f = gente.filter(p => !p.l.some(([a, b]) => a <= m && b >= m + PASO)).map(p => p.id), k = m < ahora ? 'pasado' : f.length > 1 ? 'no' : f.length ? String(f[0]) : 'todos', u = r.at(-1);
+    if (u?.k === k) u.b = m + PASO; else r.push({ k, a: m, b: m + PASO });
+  }
+  return r;
+}
+/** Los huecos de los próximos días, primero los de todos. Con cuatro o más también vale que falte uno. `dias`: [{ d, tramos }] ya cruzados. */
+function mejores(dias, cuantos, min = 120, cuando = 'todo') {
+  const l = []; if (cuantos < 2) return l;
+  for (const { d, tramos } of dias) for (const t of tramos) {
+    if (t.k === 'no' || t.k === 'pasado' || (t.k !== 'todos' && cuantos < 4)) continue;
+    let a = t.a; const w = dow(d); if (cuando === 'noche' || (cuando === 'finde' && w === 4)) a = Math.max(a, 1140); if (cuando === 'finde' && w < 4) continue;
+    if (t.b - a >= min) l.push({ ...t, a, d });
+  }
+  return l.sort((x, y) => (x.k !== 'todos') - (y.k !== 'todos') || (x.d < y.d ? -1 : x.d > y.d ? 1 : x.a - y.a));
+}
+const juntos = tramos => tramos.filter(t => t.k === 'todos').reduce((s, t) => s + t.b - t.a, 0);
+const proximos = hoy => Array.from({ length: NDIAS }, (_, i) => suma(hoy, i));
+
+return { libres, cruza, mejores, juntos };
+})();
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
+ponFondos(Object.fromEntries(Object.entries(D.TIPOS).map(([t, v]) => [t, v.c])));
+const cara = (n, x = '') => `<i class="cara" ${x}>${n[0]}</i>`, entre = (a, b, x) => Math.min(1, Math.max(0, (x - a) / (b - a))), suave = x => x * x * (3 - 2 * x);
+// Tú y cinco amigos inventados, siempre con el mismo color
+const G = [['Tú', '#ffffff'], ['Nora', '#ff6bb3'], ['Iván', '#25c8ff'], ['Lucía', '#ffc21a'], ['Dani', '#b79bff'], ['Marta', '#ff5b2e']];
+
+// ── El chat
+const CHAT = [[2, 'El viernes no puedo'], [1, '¿Y el sábado?'], [3, 'Yo salgo a las ocho'], [5, 'El sábado tengo turno'], [4, 'Por mí, cuando queráis'], [2, '¿La semana que viene?'], [1, 'Domingo imposible'], [3, '¿Alguien ha dicho algo?'], [4, 'Bueno, lo vamos viendo']];
+$('#chat').innerHTML = CHAT.map(([q, t], i) => `<li style="--i:${i};--g:${G[q][1]};--v:${[-2, 1.5, -1, 2.5, -1.5, 1, -2.5, 1.5, -1][i]}deg;--f:${[.5, .9, .35, .75, 1.1, .6, 1, .4, .8][i]}">${cara(G[q][0])}${t}</li>`).join('');
+
+// ── El sábado, según se baja
+const S = [[19.5, 21.5, 'Cine'], [9, 13, 'Trabajo'], [16, 18.5, 'Pádel'], [11, 14, 'Médico'], [9, 12, 'Piano'], [9, 14, 'Turno']], Y = h => `${(h - 9) / 15 * 100}%`, H = h => `${h / 15 * 100}%`;
+$('#mesa .caras').innerHTML = G.map(([n, c], i) => `<span style="--i:${i};--g:${c}">${cara(n)}<small>${n}</small></span>`).join('');
+$('#mesa .horas').innerHTML = [9, 12, 15, 18, 21, 24].map(h => `<span style="top:${Y(h)}">${h % 24}</span>`).join('');
+$('#mesa .dia').innerHTML = '<div class="luz"></div>' + S.map(([a, b, t], i) => `<i class="${a === 9 ? 'arriba' : ''}" style="--i:${i};--g:${G[i][1]};--y:${Y(a)};--h:${H(b - a)}"><b>${t}</b></i>`).join('') + [[14, 16], [18.5, 19.5], [21.5, 24]].map(([a, b]) => `<div class="hora-hueco" style="--y:${Y(a)};--h:${H(b - a)}">De ${D.hora(a * 60)} a ${D.hora(b * 60)}</div>`).join('');
+const sab = $('#sabado'), todo = $('#todo'), chat = $('#chat');
+const mide = () => { const h = $$('.hora-hueco').at(-1).getBoundingClientRect(), f = $('.fija').getBoundingClientRect(); [['--t1', h.top - f.top], ['--b1', f.bottom - h.bottom], ['--l1', h.left - f.left], ['--r1', f.right - h.right]].forEach(([v, n]) => todo.style.setProperty(v, `${Math.max(0, n)}px`)); };
+let pedido = false;
+const baja = () => {
+  pedido = false; chat.style.setProperty('--baja', Math.min(scrollY, innerHeight));
+  const r = sab.getBoundingClientRect(), p = entre(0, 1, -r.top / (r.height - innerHeight)); if (r.top > innerHeight || r.bottom < 0) return;
+  const pon = (v, n) => sab.style.setProperty(v, n.toFixed(4)); sab.dataset.n = p < .19 ? 0 : p < .43 ? 1 : 2;
+  pon('--q', entre(.17, .4, p)); pon('--j', suave(entre(.45, .61, p))); pon('--l', entre(.59, .67, p)); pon('--k', suave(entre(.72, .9, p)));
+};
+if (quieto) { sab.style.cssText = '--q:0;--j:1;--l:1;--k:1'; $$('.dia>i b').forEach(b => { b.hidden = true; b.style.display = 'none'; }); } else { const va = () => { if (!pedido) { pedido = true; requestAnimationFrame(baja); } }; mide(); baja(); addEventListener('scroll', va, { passive: true }); addEventListener('resize', () => { mide(); va(); }); document.fonts.ready.then(() => { mide(); va(); }); }
+
+// ── Tu semana: las cuentas las hace el mismo código que lleva la app
+const LAB = [0, 1, 2, 3, 4], sem = f => Array.from({ length: 7 }, (_, d) => f(d)), lab = d => d < 5;
+const GENTE = [null,
+  sem(d => lab(d) ? [[9, 18], ...(d === 1 ? [[19, 21]] : [])] : d === 5 ? [[10, 13]] : []),
+  sem(d => lab(d) ? [[9, 15], ...(d === 0 || d === 2 ? [[18, 20]] : [])] : d === 6 ? [[12, 17]] : []),
+  sem(d => lab(d) ? [[10, 14], [17, 20]] : d === 5 ? [[11, 14]] : []),
+  sem(d => lab(d) ? [[9, 17], ...(d === 3 ? [[20, 23]] : [])] : d === 5 ? [[9, 12]] : []),
+  sem(d => d < 3 ? [[15, 23]] : d === 4 ? [[9, 15]] : d === 5 ? [[9, 14]] : [])];
+const PUESTAS = [['De 9 a 18', sem(d => lab(d) ? [[9, 18]] : [])], ['De tarde', sem(d => lab(d) ? [[15, 23]] : [])], ['Finde fuera', sem(d => d > 4 ? [[9, 24]] : d === 4 ? [[17, 24]] : [])], ['Libre', sem(() => [])]];
+const DIAS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'], hoy = D.hoy(), lunes = D.suma(hoy, (7 - D.dow(hoy)) % 7), HORAS = Array.from({ length: 15 }, (_, i) => 9 + i);
+let mias, puesta = 0, estan = new Set([1, 2, 3, 4, 5]), antes = '';
+const llena = k => { puesta = k; mias = PUESTAS[k][1].map(l => HORAS.map(h => l.some(([a, b]) => h >= a && h < b))); };
+$('#semana').innerHTML = `<span></span>${DIAS.map(d => `<div class="dd" aria-hidden="true">${d.slice(0, 1).toUpperCase()}</div>`).join('')}<div class="hh" aria-hidden="true">${[12, 15, 18, 21].map(h => `<span style="top:${Y(h)}">${h}</span>`).join('')}</div>${DIAS.map((_, d) => `<div class="col">${HORAS.map((h, i) => `<button type="button" data-c="${d},${i}" tabindex="${d || i ? -1 : 0}"></button>`).join('')}</div>`).join('')}`;
+const casillas = $$('#semana [data-c]'), casilla = (d, i) => casillas[d * 15 + i];
+const calcula = (cd = 0, ci = 0) => {
+  const dias = DIAS.map((_, d) => {
+    const gente = [{ id: 0, l: L.libres(HORAS.flatMap((h, i) => mias[d][i] ? [['x', h * 60, 60]] : [])) }, ...[...estan].map(q => ({ id: q, l: L.libres(GENTE[q][d].map(([a, b]) => ['x', a * 60, (b - a) * 60])) }))];
+    return { d: D.suma(lunes, d), tramos: L.cruza(gente) };
+  }), n = estan.size + 1;
+  dias.forEach(({ tramos }, d) => HORAS.forEach((h, i) => {
+    const b = casilla(d, i), k = tramos.find(t => h * 60 >= t.a && h * 60 < t.b).k, mia = mias[d][i], color = n < 2 || k === 'no' ? 'transparent' : k === 'todos' ? '#b5f02c' : n < 4 || k === '0' ? 'transparent' : G[k][1];
+    b.style.setProperty('--g', color); b.style.setProperty('--w', Math.min(14, Math.abs(d - cd) + Math.abs(i - ci) * .7)); b.className = mia ? k === '0' && n > 3 ? 'mia falto' : 'mia' : '';
+    b.setAttribute('aria-pressed', mia); b.setAttribute('aria-label', `${DIAS[d]} a las ${h}: ${mia ? 'no puedes' : 'puedes'}${k === 'todos' && n > 1 ? ', podéis todos' : ''}`);
+  }));
+  const m = L.mejores(dias, n, 120), t = m[0], horas = dias.reduce((s, x) => s + L.juntos(x.tramos), 0) / 60;
+  const dice = t => `${DIAS[D.dow(t.d)]}|de ${D.hora(t.a)} a ${D.hora(t.b)}`, may = s => s[0].toUpperCase() + s.slice(1);
+  const a = n < 2 ? 'Falta gente' : t ? may(dice(t)) : 'Ningún rato así', b = n < 2 ? 'Vuelve a meter a alguien en el grupo.' : !t ? 'No hay dos horas seguidas para todos. Prueba sin alguien.' : t.k === 'todos' ? `Podéis todos. En la semana os quedan ${horas} horas en común.` : t.k === '0' ? 'Solo faltas tú.' : `Solo falta ${G[t.k][0]}.`;
+  $('#sale strong').innerHTML = a.split('|').map(x => `<span>${x} </span>`).join(''); $('#sale p').textContent = b; if (a !== antes && antes) { const s = $('#sale'); s.classList.remove('salta'); void s.offsetWidth; s.classList.add('salta'); } antes = a;
+};
+const pintaPuestas = () => { $$('#puestas button').forEach((b, i) => b.setAttribute('aria-pressed', i === puesta)); };
+$('#puestas').innerHTML = PUESTAS.map(([t], i) => `<button type="button" data-p="${i}">${t}</button>`).join('');
+$('#gente').innerHTML = G.slice(1).map(([n, c], i) => `<button type="button" data-g="${i + 1}" aria-pressed="true" style="--g:${c}">${cara(n)}${n}</button>`).join('');
+$('#puestas').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) { llena(+b.dataset.p); pintaPuestas(); calcula(); } });
+$('#gente').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; const q = +b.dataset.g, si = !estan.has(q); si ? estan.add(q) : estan.delete(q); b.setAttribute('aria-pressed', si); calcula(3, 7); });
+// Con el ratón se arrastra; con el dedo se toca, para no estorbar al bajar por la página
+let pinta = null, hecho = false; const sitio = b => b.dataset.c.split(',').map(Number);
+const marca = (b, v) => { const [d, i] = sitio(b); if (mias[d][i] === v) return; mias[d][i] = v; puesta = -1; pintaPuestas(); calcula(d, i); };
+$('#semana').addEventListener('pointerdown', e => { const b = e.target.closest('[data-c]'); if (!b || e.pointerType !== 'mouse' || e.button) return; const [d, i] = sitio(b); pinta = !mias[d][i]; hecho = true; marca(b, pinta); });
+$('#semana').addEventListener('pointerover', e => { const b = e.target.closest('[data-c]'); if (b && pinta !== null) marca(b, pinta); });
+addEventListener('pointerup', () => { pinta = null; });
+$('#semana').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; if (hecho) { hecho = false; return; } const [d, i] = sitio(b); marca(b, !mias[d][i]); });
+$('#semana').addEventListener('keydown', e => { const m = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key], b = e.target.closest('[data-c]'); if (!m || !b) return; e.preventDefault(); const [d, i] = sitio(b), x = casilla((d + m[0] + 7) % 7, (i + m[1] + 15) % 15); b.tabIndex = -1; x.tabIndex = 0; x.focus(); });
+llena(0); pintaPuestas(); calcula();
+
+// ── El plan y quién va
+const PLANES = [['quedada', 'Cena', 'Cena en casa de Nora', 'Sábado por la noche', '21:30', ['si', 'si', 'si', 'quiza', 'si']], ['cine', 'Juegos de mesa', 'Noche de juegos', 'Viernes, cuando salgáis', '22:00', ['si', 'quiza', 'si', 'si', 'no']], ['deporte', 'Pádel', 'Pádel, dos contra dos', 'Domingo por la tarde', '18:00', ['no', 'si', 'si', 'si', 'no']], ['viaje', 'Escapada', 'Un día en la sierra', 'Domingo, todo el día', '10:00', ['si', 'si', 'quiza', 'si', 'si']]], DICE = { si: 'Va', no: 'No puede', quiza: 'Quizá' };
+const plan = $('#plan'), cartel = $('#cartel'); let cual = 0, voy = false;
+const gente = () => { const l = PLANES[cual][5]; $('.van ul').innerHTML = `<li class="${voy ? 'va' : 'falta'}" style="--i:0">${cara('Tú')}<small>${voy ? 'Vas' : 'Tú'}</small></li>` + l.map((x, i) => `<li class="${x}" style="--i:${i + 1}">${cara(G[i + 1][0])}<small>${G[i + 1][0]}<span class="solo-voz">: ${DICE[x]}</span></small></li>`).join(''); };
+const ponPlan = (k, e) => {
+  const [t, , titulo, dia, h] = PLANES[k], c = D.TIPOS[t].c; cual = k; voy = false;
+  if (e && !quieto) { const o = document.createElement('div'), r = plan.getBoundingClientRect(), b = e.getBoundingClientRect(); o.className = 'ola'; o.style.cssText = `background:${plan.style.getPropertyValue('--a')};--x:0px;--yy:0px`; o.style.background = c[0]; o.style.setProperty('--x', `${b.left + b.width / 2 - r.left}px`); o.style.setProperty('--yy', `${b.top + b.height / 2 - r.top}px`); plan.prepend(o); setTimeout(() => { plan.style.setProperty('--a', c[0]); plan.className = `p plan tt fo f-${t}`; o.remove(); }, 600); }
+  else { plan.style.setProperty('--a', c[0]); plan.className = `p plan tt fo f-${t}`; }
+  plan.style.setProperty('--t', c[1]); plan.style.setProperty('--d', c[2]);
+  cartel.querySelector('b').textContent = h; cartel.querySelector('strong').textContent = titulo; cartel.querySelector('em').textContent = dia; cartel.querySelector('.arte').innerHTML = escena(t); gente();
+  $('#voy').textContent = 'Me apunto'; $('#voy').setAttribute('aria-pressed', false);
+  $('#planes').innerHTML = PLANES.map(([, n], i) => `<button type="button" data-k="${i}" aria-pressed="${i === k}">${n}</button>`).join('');
+  if (e) { $(`#planes [data-k="${k}"]`).focus({ preventScroll: true }); cartel.classList.remove('salta'); void cartel.offsetWidth; cartel.classList.add('salta'); }
+};
+$('#planes').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b && +b.dataset.k !== cual) ponPlan(+b.dataset.k, b); });
+$('#voy').addEventListener('click', e => {
+  voy = !voy; cartel.classList.remove('salta'); gente(); e.target.textContent = voy ? 'Al final no puedo' : 'Me apunto'; e.target.setAttribute('aria-pressed', voy); if (!voy || quieto) return;
+  $('.van li').classList.add('brinca'); const r = $('.van li .cara').getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  for (let i = 0; i < 46; i++) { const p = document.createElement('i'), a = -Math.PI * (.08 + Math.random() * .84), f = 180 + Math.random() * 380; p.className = 'papel'; p.style.cssText = `left:${x}px;top:${y}px;background:${['#fff', ...G.slice(1).map(g => g[1]), '#b5f02c'][i % 7]}`; document.body.append(p);
+    p.animate([{ transform: 'none' }, { transform: `translate(${Math.cos(a) * f}px,${Math.sin(a) * f}px) rotate(${Math.random() * 500}deg)`, offset: .4, easing: 'cubic-bezier(.4,0,.9,.6)' }, { transform: `translate(${Math.cos(a) * f * 1.25}px,${innerHeight}px) rotate(${Math.random() * 1100}deg)` }], { duration: 1500 + Math.random() * 900, easing: 'cubic-bezier(.1,.8,.3,1)' }).onfinish = () => p.remove(); }
+});
+ponPlan(0);
+
+// ── Los paneles
+$('#seis').innerHTML = G.map(([n], i) => cara(n, `style="--i:${i}"`)).join('');
+$('#grupos').innerHTML = [['Cenas del barrio', 'Seis personas', 'quedada'], ['Pádel de los jueves', 'Cuatro personas', 'deporte'], ['Lisboa en mayo', 'Cinco personas', 'viaje']].map(([n, s, t], i) => `<li class="tt" style="--i:${i};--a:${D.TIPOS[t].c[0]};--t:${D.TIPOS[t].c[1]};--d:${D.TIPOS[t].c[2]}"><strong>${n}</strong><span>${s}</span><div>${escena(t)}</div></li>`).join('');
+
+const entran = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting) { x.target.classList.add('ya'); entran.unobserve(x.target); } }), { rootMargin: '0px 0px -3% 0px' }); $$('.e').forEach(x => entran.observe(x));
+}
+</script>
+</body>
+</html>
