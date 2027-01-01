@@ -421,7 +421,8 @@ code { font-family: var(--font-code); }
 
 @media (hover: hover) and (pointer: fine) {
   .panel:hover :is(.panel__media, .panel__cover) img { scale: 1.04; }
-  .panel--hot:hover { background: #ffffff; color: #050f16; }
+  /* solo las que llevan a algún sitio cambian de color: las de repositorio privado no son enlaces */
+  a.panel--hot:hover { background: #ffffff; color: #050f16; }
   .panel--paper:hover { background: var(--brand); color: var(--on-brand); }
 }
 
@@ -1037,7 +1038,7 @@ body.legal { background: var(--paper); color: var(--on-paper); }
 @media (hover: hover) and (pointer: fine) {
   [data-mode="light"] .button:hover,
   [data-mode="light"] .hero__cta:hover { background: var(--brand); color: var(--on-brand); }
-  [data-mode="light"] .panel--hot:hover { background: var(--brand); color: var(--on-brand); }
+  [data-mode="light"] a.panel--hot:hover { background: var(--brand); color: var(--on-brand); }
   [data-mode="light"] .card:hover { translate: 0 -4px; box-shadow: 0 24px 48px -26px rgba(11, 19, 24, 0.35); }
 }
 
